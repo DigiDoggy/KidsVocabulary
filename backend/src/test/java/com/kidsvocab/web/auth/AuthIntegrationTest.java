@@ -61,6 +61,12 @@ class AuthIntegrationTest extends IntegrationTest {
                 Map.of("email", uniqueEmail(), "password", PASSWORD, "pin", PIN, "timezone", "Mars/Olympus"))
                 .andExpect(status().isBadRequest())
                 .andExpect(jsonPath("$.code").value("VALIDATION"));
+
+        // 40 two-byte letters: within 100 characters, but past what BCrypt can hash
+        String longPassword = new String(new int[]{0x00e4}, 0, 1).repeat(40);
+        postJson("/api/v1/auth/register", Map.of("email", uniqueEmail(), "password", longPassword, "pin", PIN))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.code").value("VALIDATION"));
     }
 
     @Test

@@ -20,7 +20,8 @@ spring:
 server:
   port: ${SERVER_PORT:8080}
   error:
-    include-message: always
+    # API errors carry their own problem details (ApiExceptionHandler); framework messages stay internal
+    include-message: never
 
 management:
   endpoints:
@@ -49,6 +50,8 @@ app:
     base-url: ${AI_BASE_URL:}
     model: ${AI_MODEL:}
     timeout: 20s
+    # provider calls per parent account in the last 24 hours; beyond it the local dictionary is used
+    daily-limit-per-account: ${AI_DAILY_LIMIT:100}
     # after an error or exhausted quota the provider is skipped for this long
     cooldown: 5m
   security:
@@ -59,4 +62,6 @@ app:
     # true behind HTTPS; false for plain-HTTP local development
     refresh-cookie-secure: ${REFRESH_COOKIE_SECURE:false}
     pin-max-attempts: 5
+    # first lock; every further lock in a row doubles it, up to the maximum
     pin-lock-duration: 5m
+    pin-max-lock-duration: 24h

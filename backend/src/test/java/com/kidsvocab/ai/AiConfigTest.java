@@ -37,6 +37,6 @@ class AiConfigTest {
     }
 
     private static AiProperties props(String provider, String key) {
-        return new AiProperties(provider, key, "", "", Duration.ofSeconds(5), Duration.ofMinutes(5));
+        return new AiProperties(provider, key, "", "", Duration.ofSeconds(5), Duration.ofMinutes(5), 100);
     }
 }

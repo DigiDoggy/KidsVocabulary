@@ -11,5 +11,6 @@ public record SecurityProperties(
         Duration refreshTokenTtl,
         boolean refreshCookieSecure,
         int pinMaxAttempts,
-        Duration pinLockDuration) {
+        Duration pinLockDuration,
+        Duration pinMaxLockDuration) {
 }

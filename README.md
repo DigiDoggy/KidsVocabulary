@@ -55,6 +55,30 @@ docker compose up --build
 - Health: http://localhost:8080/actuator/health
 
 Stop: `docker compose down`. Stop and delete database data: `docker compose down -v`.
+The database and backend ports are bound to `127.0.0.1` only; the app is reached through the frontend.
+
+## Production
+
+`docker-compose.prod.yml` adds [Caddy](https://caddyserver.com) in front of the app: it obtains a TLS
+certificate for your domain, redirects HTTP to HTTPS and is the only published service (ports 80 and 443).
+
+```bash
+# .env: DOMAIN=vocab.example.com, a strong POSTGRES_PASSWORD, JWT_SECRET (openssl rand -base64 48),
+#       AI_PROVIDER/AI_API_KEY if wanted, DEV_MODE unset or false
+docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d --build
+```
+
+What the stack does for you:
+
+- the refresh-token cookie is `Secure`; the backend refuses to start if `DEV_MODE=true` is set with it;
+- nginx sends a Content-Security-Policy and the usual security headers, Caddy adds HSTS;
+- sign-in and registration are limited to 10 requests per minute per client address (burst 20),
+  the rest of the API to 20 per second; the backend caps AI provider calls per account
+  (`AI_DAILY_LIMIT`, default 100 in 24 hours; past it the local dictionary is used);
+- wrong PINs lock parent mode for 5 minutes, and every further lock in a row twice as long (up to 24 hours).
+
+Still up to you: a firewall that allows only 22/80/443, regular `pg_dump` backups of the `pgdata` volume,
+and updating the images from time to time (`docker compose pull` and rebuild).
 
 ## Using the app
 

@@ -179,7 +179,7 @@ public class WeekService {
             }
         }
         if (picture == null && card.emoji() == null) {
-            picture = pictures.pick(card.primaryAnswer(), child.getTargetLang(), card.prompt(), child.getNativeLang(),
+            picture = pictures.pick(user.parentId(), card.primaryAnswer(), child.getTargetLang(), card.prompt(), child.getNativeLang(),
                     List.of()).emoji();
         }
         String chosen = picture;
@@ -213,7 +213,7 @@ public class WeekService {
         Child child = childOf(week);
         WeekWord word = words.findByIdAndWeekId(wordId, week.getId()).orElseThrow(() -> AppException.notFound("Word"));
         List<String> avoid = word.getEmoji() == null ? List.of() : List.of(word.getEmoji());
-        WordPictures.Pick pick = pictures.pick(word.getPrimaryAnswer(), child.getTargetLang(), word.getPromptText(),
+        WordPictures.Pick pick = pictures.pick(user.parentId(), word.getPrimaryAnswer(), child.getTargetLang(), word.getPromptText(),
                 child.getNativeLang(), avoid);
         switch (pick.outcome()) {
             case UNAVAILABLE -> throw new AppException(Code.AI_UNAVAILABLE, "The picture service is not available");

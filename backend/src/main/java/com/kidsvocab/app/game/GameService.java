@@ -185,7 +185,7 @@ public class GameService {
         Collections.shuffle(pick, new Random(seeds.nextLong()));
         List<WordSearchMaker.Word> chosen = pick.stream().limit(WEEK_GRID_WORDS)
                 .map(w -> new WordSearchMaker.Word(w.id(), w.answer())).toList();
-        WordSearchGrid grid = wordSearch.make(chosen, child.getTargetLang(), child.getLevel() == Level.A2);
+        WordSearchGrid grid = wordSearch.make(child.getParentId(), chosen, child.getTargetLang(), child.getLevel() == Level.A2);
         // two quick requests may both build a grid: the first one stored wins
         try {
             jdbc.update("insert into week_word_search (week_id, grid) values (?, cast(? as jsonb)) "

@@ -22,7 +22,8 @@ import java.util.concurrent.atomic.AtomicReference;
 /**
  * Builds word-search grids. The free cells get letters from the AI provider, so the grid looks like the
  * language rather than random noise; without a provider, or when it fails, the grid uses random letters.
- * After a network error or an exhausted quota the provider is skipped for {@code app.ai.cooldown}.
+ * After a network error or an exhausted quota the provider is skipped for {@code app.ai.cooldown}; an account
+ * past its daily AI limit also gets random letters.
  */
 @Component
 public class WordSearchMaker {
@@ -48,26 +49,28 @@ public class WordSearchMaker {
     public record Word(long id, String answer) {
     }
 
-    public WordSearchGrid make(List<Word> words, String lang, boolean diagonal) {
+    /** @param parentId the account the grid is for (counts towards its daily AI limit) */
+    public WordSearchGrid make(long parentId, List<Word> words, String lang, boolean diagonal) {
         List<String> answers = words.stream().map(Word::answer).toList();
         WordSearch.Layout layout = WordSearch.layout(answers, diagonal, seeds.nextLong());
         List<String> hidden = layout.placements().stream()
                 .map(p -> WordSearch.letters(answers.get(p.word())))
                 .toList();
-        WordSearch.Grid grid = layout.fill(filler(lang, layout.freeCells(), hidden), Alphabet.of(lang));
+        WordSearch.Grid grid = layout.fill(filler(parentId, lang, layout.freeCells(), hidden), Alphabet.of(lang));
         return new WordSearchGrid(grid.size(), grid.rows(),
                 grid.placements().stream().map(p -> words.get(p.word()).id()).toList());
     }
 
-    private String filler(String lang, int count, List<String> hidden) {
+    private String filler(long parentId, String lang, int count, List<String> hidden) {
         WordSuggestionProvider ai = provider.getIfAvailable();
-        if (ai == null || count == 0 || !clock.instant().isAfter(skipUntil.get())) {
+        if (ai == null || count == 0 || !clock.instant().isAfter(skipUntil.get())
+                || !requestLog.withinDailyLimit(parentId)) {
             return "";
         }
         long started = System.nanoTime();
         try {
             String letters = ai.fillerLetters(new FillerRequest(lang, count, hidden));
-            requestLog.record(ai.id(), AiRequestLog.Status.OK, null, null, millisSince(started), null);
+            requestLog.record(parentId, ai.id(), AiRequestLog.Status.OK, null, null, millisSince(started), null);
             return letters == null ? "" : letters;
         } catch (ProviderException e) {
             AiRequestLog.Status status = switch (e.kind()) {
@@ -75,7 +78,7 @@ public class WordSearchMaker {
                 case INVALID_RESPONSE -> AiRequestLog.Status.INVALID;
                 case UNAVAILABLE -> AiRequestLog.Status.ERROR;
             };
-            requestLog.record(ai.id(), status, null, null, millisSince(started), e.getMessage());
+            requestLog.record(parentId, ai.id(), status, null, null, millisSince(started), e.getMessage());
             if (e.kind() != ProviderException.Kind.INVALID_RESPONSE) {
                 skipUntil.set(clock.instant().plus(properties.cooldown()));
             }

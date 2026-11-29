@@ -161,7 +161,7 @@ public class GameTaskService {
             throw new AppException(Code.VALIDATION, "A game needs at least " + MIN_WORDS + " words");
         }
         WordSearchGrid grid = task.getMode() != GameMode.WORD_SEARCH ? null
-                : wordSearch.make(words.stream().map(w -> new WordSearchMaker.Word(w.getId(), w.getAnswerText())).toList(),
+                : wordSearch.make(child.getParentId(), words.stream().map(w -> new WordSearchMaker.Word(w.getId(), w.getAnswerText())).toList(),
                         child.getTargetLang(), child.getLevel() == Level.A2);
         task.give(grid, clock.instant());
         return details(task);

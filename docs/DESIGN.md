@@ -131,7 +131,7 @@ JWT access token (15 min) + refresh token (30 days, httpOnly cookie). The access
 - `PARENT` — full access to the account;
 - `CHILD` + `childId` — only training and progress of that child.
 
-Access tokens are HS256-signed JWTs (`JWT_SECRET`, at least 32 bytes). Refresh tokens are opaque, single-use and rotated on every refresh; presenting an already used refresh token revokes all refresh tokens of the account. Switching modes revokes the current refresh token and issues a new pair for the new mode. Five wrong PINs in a row lock parent mode for 5 minutes (`429`).
+Access tokens are HS256-signed JWTs (`JWT_SECRET`, at least 32 bytes). Refresh tokens are opaque, single-use and rotated on every refresh; presenting an already used refresh token revokes all refresh tokens of the account. Switching modes revokes the current refresh token and issues a new pair for the new mode. Five wrong PINs in a row lock parent mode for 5 minutes (`429`); every further lock in a row lasts twice as long, up to 24 hours, until a correct PIN resets it. AI provider calls are capped per parent account (`AI_DAILY_LIMIT` in 24 hours, counted in `ai_request_log`); past the cap the local dictionary and random filler letters are used. Production runs behind Caddy (TLS, HSTS) and nginx (CSP and security headers, rate limits on sign-in and registration); see the README.
 
 | Method | Path | Description |
 |---|---|---|

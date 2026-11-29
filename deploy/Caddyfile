@@ -1,0 +1,7 @@
+# TLS termination: Caddy obtains and renews the certificate for $DOMAIN and redirects HTTP to HTTPS.
+{$DOMAIN} {
+	encode zstd gzip
+	header Strict-Transport-Security "max-age=31536000; includeSubDomains"
+	# Caddy replaces X-Forwarded-For with the real client address; nginx uses it for rate limits
+	reverse_proxy frontend:80
+}

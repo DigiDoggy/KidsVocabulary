@@ -18,7 +18,8 @@ import java.util.concurrent.atomic.AtomicReference;
 
 /**
  * Asks the AI provider for the emoji of a word the parent typed in. Without a provider, or after a network
- * error or an exhausted quota (then for {@code app.ai.cooldown}), there is no picture.
+ * error or an exhausted quota (then for {@code app.ai.cooldown}), or past the account's daily AI limit, there is
+ * no picture.
  */
 @Component
 public class WordPictures {
@@ -47,13 +48,14 @@ public class WordPictures {
     }
 
     /**
+     * @param parentId    the account asking (counts towards its daily AI limit)
      * @param word        the word in the target language
      * @param translation the word in the child's native language
      * @param avoid       emoji that must not come back (the current picture)
      */
-    public Pick pick(String word, String targetLang, String translation, String nativeLang, List<String> avoid) {
+    public Pick pick(long parentId, String word, String targetLang, String translation, String nativeLang, List<String> avoid) {
         WordSuggestionProvider ai = provider.getIfAvailable();
-        if (ai == null || !clock.instant().isAfter(skipUntil.get())) {
+        if (ai == null || !clock.instant().isAfter(skipUntil.get()) || !requestLog.withinDailyLimit(parentId)) {
             return new Pick(Outcome.UNAVAILABLE, null);
         }
         long started = System.nanoTime();
@@ -62,7 +64,7 @@ public class WordPictures {
             String emoji = Emoji.clean(answer);
             boolean usable = emoji != null && !avoid.contains(emoji);
             boolean blank = answer == null || answer.isBlank();
-            requestLog.record(ai.id(), usable || blank ? AiRequestLog.Status.OK : AiRequestLog.Status.INVALID,
+            requestLog.record(parentId, ai.id(), usable || blank ? AiRequestLog.Status.OK : AiRequestLog.Status.INVALID,
                     1, usable ? 1 : 0, millisSince(started), usable || blank ? null : "unusable picture");
             return usable ? new Pick(Outcome.FOUND, emoji) : new Pick(Outcome.NONE, null);
         } catch (ProviderException e) {
@@ -71,7 +73,7 @@ public class WordPictures {
                 case INVALID_RESPONSE -> AiRequestLog.Status.INVALID;
                 case UNAVAILABLE -> AiRequestLog.Status.ERROR;
             };
-            requestLog.record(ai.id(), status, 1, 0, millisSince(started), e.getMessage());
+            requestLog.record(parentId, ai.id(), status, 1, 0, millisSince(started), e.getMessage());
             if (e.kind() != ProviderException.Kind.INVALID_RESPONSE) {
                 skipUntil.set(clock.instant().plus(properties.cooldown()));
             }

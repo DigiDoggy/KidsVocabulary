@@ -12,6 +12,7 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.nio.charset.StandardCharsets;
 import java.time.Clock;
 import java.time.DateTimeException;
 import java.time.Instant;
@@ -22,6 +23,8 @@ import java.util.Locale;
 public class AuthService {
 
     static final String DEFAULT_TIMEZONE = "Europe/Tallinn";
+    /** BCrypt uses only the first 72 bytes and refuses to hash longer input (non-Latin letters take 2+ bytes). */
+    static final int MAX_PASSWORD_BYTES = 72;
 
     private final ParentAccountRepository accounts;
     private final ChildRepository children;
@@ -45,6 +48,9 @@ public class AuthService {
 
     @Transactional
     public IssuedTokens register(String email, String password, String pin, String timezone) {
+        if (password.getBytes(StandardCharsets.UTF_8).length > MAX_PASSWORD_BYTES) {
+            throw new AppException(Code.VALIDATION, "Password is too long");
+        }
         String normalizedEmail = normalizeEmail(email);
         if (accounts.existsByEmail(normalizedEmail)) {
             throw new AppException(Code.CONFLICT, "An account with this e-mail already exists");
@@ -106,7 +112,8 @@ public class AuthService {
             throw new AppException(Code.PIN_LOCKED, "Too many wrong PINs, try again later");
         }
         if (!encoder.matches(pin, account.getPinHash())) {
-            account.registerFailedPin(now, properties.pinMaxAttempts(), properties.pinLockDuration());
+            account.registerFailedPin(now, properties.pinMaxAttempts(), properties.pinLockDuration(),
+                    properties.pinMaxLockDuration());
             throw new AppException(Code.INVALID_PIN, "Wrong PIN");
         }
         account.resetPinAttempts();

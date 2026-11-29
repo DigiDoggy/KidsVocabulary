@@ -44,7 +44,7 @@ import java.util.concurrent.atomic.AtomicReference;
  * </ol>
  * A provider that is briefly unavailable (e.g. HTTP 503, "overloaded") is asked once more after a short
  * pause. After a second failure, a network error or an exhausted quota the provider is skipped for
- * {@code app.ai.cooldown}.
+ * {@code app.ai.cooldown}. An account past its daily AI limit gets dictionary words only.
  */
 @Component
 @Primary
@@ -88,7 +88,8 @@ public class AiFirstWordSource implements WordSuggestionSource {
         Set<String> excludeAnswers = new HashSet<>(request.excludeAnswers());
 
         WordSuggestionProvider ai = provider.getIfAvailable();
-        if (ai != null && request.count() > 0 && clock.instant().isAfter(skipUntil.get())) {
+        if (ai != null && request.count() > 0 && clock.instant().isAfter(skipUntil.get())
+                && requestLog.withinDailyLimit(request.parentId())) {
             fromAi(ai, request, result, excludeConcepts, excludePrompts, excludeAnswers);
         }
         int missing = request.count() - result.size();
@@ -120,13 +121,13 @@ public class AiFirstWordSource implements WordSuggestionSource {
                 if (e.kind() == ProviderException.Kind.UNAVAILABLE && !retried) {
                     // a busy provider often answers the next request: try once more before the cooldown
                     retried = true;
-                    requestLog.record(ai.id(), AiRequestLog.Status.ERROR, null, null, millisSince(started),
+                    requestLog.record(request.parentId(), ai.id(), AiRequestLog.Status.ERROR, null, null, millisSince(started),
                             e.getMessage());
                     pause();
                     call--;
                     continue;
                 }
-                handleFailure(ai, e, millisSince(started));
+                handleFailure(request.parentId(), ai, e, millisSince(started));
                 if (e.kind() != ProviderException.Kind.INVALID_RESPONSE) {
                     return;
                 }
@@ -149,7 +150,7 @@ public class AiFirstWordSource implements WordSuggestionSource {
                     added++;
                 }
             }
-            requestLog.record(ai.id(), AiRequestLog.Status.OK, words.size(), added, millisSince(started), null);
+            requestLog.record(request.parentId(), ai.id(), AiRequestLog.Status.OK, words.size(), added, millisSince(started), null);
         }
     }
 
@@ -186,13 +187,13 @@ public class AiFirstWordSource implements WordSuggestionSource {
         return Optional.of(concept.getId());
     }
 
-    private void handleFailure(WordSuggestionProvider ai, ProviderException e, long latencyMs) {
+    private void handleFailure(long parentId, WordSuggestionProvider ai, ProviderException e, long latencyMs) {
         AiRequestLog.Status status = switch (e.kind()) {
             case RATE_LIMITED -> AiRequestLog.Status.RATE_LIMIT;
             case INVALID_RESPONSE -> AiRequestLog.Status.INVALID;
             case UNAVAILABLE -> AiRequestLog.Status.ERROR;
         };
-        requestLog.record(ai.id(), status, null, null, latencyMs, e.getMessage());
+        requestLog.record(parentId, ai.id(), status, null, null, latencyMs, e.getMessage());
         if (e.kind() != ProviderException.Kind.INVALID_RESPONSE) {
             skipUntil.set(clock.instant().plus(properties.cooldown()));
             log.warn("AI provider {} failed ({}); using the local dictionary for {}", ai.id(), e.getMessage(),

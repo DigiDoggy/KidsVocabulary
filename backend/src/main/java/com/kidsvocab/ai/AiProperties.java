@@ -11,8 +11,9 @@ import java.time.Duration;
  * @param model     model name; empty = the provider's default
  * @param timeout   per-request timeout
  * @param cooldown  how long to skip the provider after it failed or hit its quota
+ * @param dailyLimitPerAccount provider calls one parent account may cause in 24 hours (protects the paid key)
  */
 @ConfigurationProperties(prefix = "app.ai")
 public record AiProperties(String provider, String apiKey, String baseUrl, String model, Duration timeout,
-                           Duration cooldown) {
+                           Duration cooldown, int dailyLimitPerAccount) {
 }
