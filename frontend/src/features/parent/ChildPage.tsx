@@ -19,6 +19,7 @@ import { usePageTitle } from '../../lib/a11y';
 import { useLoad } from '../../lib/useLoad';
 import { useParentContext } from './ParentLayout';
 import { GameTaskStatusBadge } from './GameTaskPage';
+import { HintsCard } from './HintsCard';
 import { ToddlerCard } from './ToddlerCard';
 import { MonthResultBadge, PointsBar, WeekStatusBadge } from './shared';
 
@@ -72,6 +73,7 @@ export function ChildPage() {
         <PreparedWeekCard childId={childId} weeks={weeks} />
         <MonthCard childId={childId} home={home} onSaved={overview.reload} />
         <GameTasksCard childId={childId} />
+        <HintsCard key={child.id} child={child} />
         <ToddlerCard child={child} />
         <HistoryCard weeks={weeks} months={months} />
       </div>

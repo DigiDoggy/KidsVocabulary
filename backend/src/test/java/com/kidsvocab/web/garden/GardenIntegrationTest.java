@@ -16,6 +16,7 @@ import java.util.Map;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
@@ -176,6 +177,25 @@ class GardenIntegrationTest extends IntegrationTest {
         List<Long> picked = jdbc.queryForList("select week_word_id from review_word where session_id = ?",
                 Long.class, review.get("id").asLong());
         assertThat(picked).contains(overdue);
+    }
+
+    @Test
+    void gardenHintsAreSwitchedApartFromTraining() throws Exception {
+        as(parent, put("/api/v1/children/" + childId + "/hints"),
+                Map.of("training", true, "garden", false, "wordSearch", true, "toddler", true))
+                .andExpect(status().isOk());
+        long weekId = launchWeek(1);
+        long first = startSession(weekId);
+        as(child, get("/api/v1/sessions/" + first)).andExpect(jsonPath("$.hints").value(true));
+        answerCurrent(first, true);
+        clock.set(NEXT_THURSDAY);
+
+        JsonNode review = read(as(child, post("/api/v1/me/garden/reviews"))
+                .andExpect(jsonPath("$.hints").value(false))
+                .andExpect(jsonPath("$.current.hintAvailable").value(false)));
+        as(child, post("/api/v1/sessions/" + review.get("id").asLong() + "/hint"),
+                Map.of("weekWordId", review.get("current").get("wordId").asLong(), "round", 1))
+                .andExpect(status().isForbidden());
     }
 
     @Test

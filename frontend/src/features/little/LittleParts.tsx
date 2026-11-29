@@ -32,8 +32,12 @@ export function Option({
   );
 }
 
-/** Answer state of one task: wrong taps never cross anything out; after two misses the answer wiggles. */
+/**
+ * Answer state of one task: wrong taps never cross anything out; after two misses the answer wiggles,
+ * unless the parent turned hints off.
+ */
 export function useTaskState(taskKey: unknown) {
+  const hintsOn = useLittle().little.hints;
   const [misses, setMisses] = useState(0);
   const [oops, setOops] = useState<string | null>(null);
   const [solved, setSolved] = useState(false);
@@ -50,7 +54,7 @@ export function useTaskState(taskKey: unknown) {
   function stateOf(option: string, answer: string): OptionState {
     if (solved && option === answer) return 'right';
     if (oops === option) return 'oops';
-    if (!solved && misses >= 2 && option === answer) return 'hint';
+    if (hintsOn && !solved && misses >= 2 && option === answer) return 'hint';
     return 'idle';
   }
   return { misses, setMisses, setOops, solved, setSolved, stateOf };

@@ -97,8 +97,13 @@ public class GameService {
      * @param taskId null for a game with this week's words
      * @param words  the words to play; for a word search only those hidden in the grid
      * @param grid   WORD_SEARCH only
+     * @param hints  whether the game offers hints (only the word search has them, if the parent allows)
      */
-    public record Game(GameMode mode, Long taskId, List<GameWord> words, WordSearchGrid grid) {
+    public record Game(GameMode mode, Long taskId, List<GameWord> words, WordSearchGrid grid, boolean hints) {
+
+        public Game(GameMode mode, Long taskId, List<GameWord> words, WordSearchGrid grid) {
+            this(mode, taskId, words, grid, false);
+        }
     }
 
     @Transactional
@@ -127,7 +132,7 @@ public class GameService {
             case SCRAMBLE -> new Game(mode, null, words, null);
             case WORD_SEARCH -> {
                 WordSearchGrid grid = weekGrid(child, week, words);
-                yield new Game(mode, null, hidden(words, grid), grid);
+                yield new Game(mode, null, hidden(words, grid), grid, child.getHints().wordSearch());
             }
         };
     }
@@ -144,7 +149,8 @@ public class GameService {
             case CHOICE -> new Game(task.getMode(), task.getId(), withOptions(child, words,
                     list.stream().collect(Collectors.toMap(GameTaskWord::getId, GameTaskWord::getConceptId))), null);
             case SCRAMBLE -> new Game(task.getMode(), task.getId(), words, null);
-            case WORD_SEARCH -> new Game(task.getMode(), task.getId(), hidden(words, task.getGrid()), task.getGrid());
+            case WORD_SEARCH -> new Game(task.getMode(), task.getId(), hidden(words, task.getGrid()), task.getGrid(),
+                    child.getHints().wordSearch());
         };
     }
 

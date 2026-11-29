@@ -55,6 +55,18 @@ public class Child {
     @Column(name = "last_auto_draft")
     private LocalDate lastAutoDraft;
 
+    @Column(name = "hints_training", nullable = false)
+    private boolean hintsTraining = true;
+
+    @Column(name = "hints_garden", nullable = false)
+    private boolean hintsGarden = true;
+
+    @Column(name = "hints_word_search", nullable = false)
+    private boolean hintsWordSearch = true;
+
+    @Column(name = "hints_toddler", nullable = false)
+    private boolean hintsToddler = true;
+
     protected Child() {
     }
 
@@ -76,6 +88,17 @@ public class Child {
 
     public Gender getGender() {
         return gender;
+    }
+
+    public Hints getHints() {
+        return new Hints(hintsTraining, hintsGarden, hintsWordSearch, hintsToddler);
+    }
+
+    public void setHints(Hints hints) {
+        this.hintsTraining = hints.training();
+        this.hintsGarden = hints.garden();
+        this.hintsWordSearch = hints.wordSearch();
+        this.hintsToddler = hints.toddler();
     }
 
     public void archive() {

@@ -5,6 +5,7 @@ import com.kidsvocab.app.AppException.Code;
 import com.kidsvocab.domain.child.Child;
 import com.kidsvocab.domain.child.ChildRepository;
 import com.kidsvocab.domain.child.Gender;
+import com.kidsvocab.domain.child.Hints;
 import com.kidsvocab.domain.child.Level;
 import com.kidsvocab.domain.language.LanguageRepository;
 import com.kidsvocab.domain.study.StudyWeekRepository;
@@ -74,6 +75,15 @@ public class ChildService {
             throw new AppException(Code.CONFLICT, "Languages cannot change while a week is prepared or running");
         }
         apply(child, data);
+        return child;
+    }
+
+    /** Turns hints on or off per exercise. */
+    @Transactional
+    public Child updateHints(CurrentUser user, long childId, Hints hints) {
+        requireParent(user);
+        Child child = find(user.parentId(), childId);
+        child.setHints(hints);
         return child;
     }
 

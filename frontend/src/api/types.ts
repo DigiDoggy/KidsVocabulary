@@ -48,8 +48,17 @@ export interface ChildData {
   defaultWeekSize: number;
 }
 
+/** Which exercises offer hints; the parent switches them per child. */
+export interface Hints {
+  training: boolean;
+  garden: boolean;
+  wordSearch: boolean;
+  toddler: boolean;
+}
+
 export interface Child extends ChildData {
   id: number;
+  hints: Hints;
 }
 
 export interface WeekSummary {
@@ -243,6 +252,8 @@ export interface TrainingSession {
   points: number;
   maxPoints: number;
   counts: boolean;
+  /** false: the parent turned hints off for this kind of training */
+  hints: boolean;
   words: WordState[];
 }
 
@@ -289,6 +300,8 @@ export interface Game {
   words: GameWord[];
   /** WORD_SEARCH only: size rows of size lower-case letters */
   grid: { size: number; rows: string[] } | null;
+  /** whether the hint button is shown (word search only) */
+  hints: boolean;
 }
 
 export interface GameTaskSummary {
@@ -364,6 +377,8 @@ export interface Little {
   secondsLeft: number | null;
   stickers: string[];
   items: ToddlerItem[];
+  /** false: the right answer does not wiggle after two misses */
+  hints: boolean;
 }
 
 export interface NewSticker {

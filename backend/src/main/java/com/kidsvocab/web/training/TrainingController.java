@@ -52,16 +52,17 @@ public class TrainingController {
      * @param weekId    {@code null} for a garden review
      * @param points    points as they stand (first pass: what counts; practice: for fun only)
      * @param counts    whether this session's points count towards the month
+     * @param hints     whether the parent allows hints in this training (the hint button is hidden otherwise)
      */
     public record SessionResponse(long id, Long weekId, SessionRecord.Kind kind, TrainingSession.Status status,
                                   int round, ItemView current, BigDecimal points, BigDecimal maxPoints,
-                                  boolean counts, List<WordStateView> words) {
+                                  boolean counts, boolean hints, List<WordStateView> words) {
 
         public static SessionResponse of(SessionView v, Map<Long, String> emojis) {
             var result = v.result();
             return new SessionResponse(v.record().getId(), v.record().getWeekId(), v.record().getKind(),
                     v.session().status(), v.session().round(), ItemView.of(v.current(), emojis), result.points(),
-                    result.maxPoints(), v.record().getKind() == SessionRecord.Kind.FIRST_PASS,
+                    result.maxPoints(), v.record().getKind() == SessionRecord.Kind.FIRST_PASS, v.hints(),
                     result.words().stream().map(WordStateView::of).toList());
         }
     }

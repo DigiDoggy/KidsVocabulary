@@ -514,5 +514,13 @@
     "leftToday": "Täna jäänud: {minutes} min",
     "extraToday": "lisatud: {minutes} min",
     "extend": "+10 minutit"
+  },
+  "hints": {
+    "title": "Vihjed",
+    "intro": "Lülita vihjed välja seal, kus laps peaks ise hakkama saama. Muudatused kehtivad kohe.",
+    "training": "Nädala harjutus: 💡 nupp (tähtede arv, siis tähed)",
+    "garden": "Aia kastmine: 💡 nupp",
+    "wordSearch": "Sõnarägastik: 💡 nupp",
+    "toddler": "Väikeste mängud: õige vastus kõigub pärast kahte viga"
   }
 }

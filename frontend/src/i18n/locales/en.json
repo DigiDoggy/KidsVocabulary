@@ -514,5 +514,13 @@
     "leftToday": "Left today: {minutes} min",
     "extraToday": "added: {minutes} min",
     "extend": "+10 minutes"
+  },
+  "hints": {
+    "title": "Hints",
+    "intro": "Turn hints off where the child should manage without them. Changes apply at once.",
+    "training": "Weekly training: 💡 button (number of letters, then letters)",
+    "garden": "Watering the garden: 💡 button",
+    "wordSearch": "Word search: 💡 button",
+    "toddler": "Toddler games: the right answer wiggles after two misses"
   }
 }

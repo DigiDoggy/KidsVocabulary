@@ -45,6 +45,7 @@ function session(overrides: Partial<TrainingSession> = {}): TrainingSession {
     points: 0,
     maxPoints: 4,
     counts: true,
+    hints: true,
     words: [],
     ...overrides,
   };
@@ -233,6 +234,13 @@ describe('training screen', () => {
     expect(screen.getByRole('button', { name: /Vihje/ })).toBeDisabled();
     expect(api.called('POST', '/sessions/33/hint')).toHaveLength(3);
     expect(api.called('POST', '/sessions/33/hint')[0].body).toEqual({ weekWordId: 1, round: 1 });
+  });
+
+  it('has no hint button when the parent turned hints off', async () => {
+    renderTraining({ 'POST /weeks/5/sessions': session({ hints: false, current: item({ hintAvailable: false }) }) });
+    await screen.findByText('koer');
+    expect(screen.queryByRole('button', { name: /Vihje/ })).toBeNull();
+    expect(screen.getByRole('button', { name: 'Kontrolli' })).toBeInTheDocument();
   });
 
   it('announces a new round for the words still to learn', async () => {

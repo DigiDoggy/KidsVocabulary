@@ -13,6 +13,7 @@ const child = {
   nativeLang: 'et',
   targetLang: 'en',
   defaultWeekSize: 3,
+  hints: { training: true, garden: true, wordSearch: true, toddler: true },
 };
 
 const report: ToddlerReport = {

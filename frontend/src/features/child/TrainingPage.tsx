@@ -351,14 +351,16 @@ function Trainer({ initial, source }: { initial: TrainingSession; source: Traini
           </button>
         ) : (
           <div className="train__buttons">
-            <button
-              type="button"
-              className="btn btn--ghost btn--huge"
-              disabled={busy || feedback !== null || !item.hintAvailable}
-              onClick={hint}
-            >
-              <span aria-hidden="true">💡</span> {t('kid.hint')}
-            </button>
+            {initial.hints && (
+              <button
+                type="button"
+                className="btn btn--ghost btn--huge"
+                disabled={busy || feedback !== null || !item.hintAvailable}
+                onClick={hint}
+              >
+                <span aria-hidden="true">💡</span> {t('kid.hint')}
+              </button>
+            )}
             <button className="btn btn--accent btn--huge" disabled={busy || feedback !== null || answer.trim() === ''}>
               {t('kid.check')}
             </button>

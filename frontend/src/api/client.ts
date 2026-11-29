@@ -23,6 +23,7 @@ import type {
   MonthReport,
   MonthSummary,
   HintResponse,
+  Hints,
   TokenResponse,
   TrainingSession,
   Garden,
@@ -88,6 +89,7 @@ export const listChildren = () => get<Child[]>('/children');
 export const getChild = (id: number) => get<Child>(`/children/${id}`);
 export const createChild = (data: ChildData) => post<Child>('/children', data);
 export const updateChild = (id: number, data: ChildData) => put<Child>(`/children/${id}`, data);
+export const updateHints = (id: number, hints: Hints) => put<Child>(`/children/${id}/hints`, hints);
 export const archiveChild = (id: number) => del(`/children/${id}`);
 export const childHome = (id: number) => get<Home>(`/children/${id}/home`);
 export const myHome = () => get<Home>('/me/home');

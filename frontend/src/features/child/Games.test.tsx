@@ -89,6 +89,7 @@ describe('choose from 4', () => {
     mode: 'CHOICE',
     taskId: null,
     grid: null,
+    hints: false,
     words: [
       { ...dog, options: ['dog', 'cat', 'cow', 'pig'] },
       { ...cat, options: ['cat', 'dog', 'cow', 'pig'] },
@@ -161,7 +162,7 @@ describe('scrambled letters', () => {
 describe('word search', () => {
   // dog in the first row, cat down the last column
   const rows = ['dogxyc', 'zzzzza', 'qqqqqt', 'wwwwww', 'eeeeee', 'rrrrrr'];
-  const game: Game = { mode: 'WORD_SEARCH', taskId: null, grid: { size: 6, rows }, words: [dog, cat] };
+  const game: Game = { mode: 'WORD_SEARCH', taskId: null, grid: { size: 6, rows }, words: [dog, cat], hints: true };
 
   it('finds a word letter by letter, or by its first and last letter, backwards too', async () => {
     const { container } = renderAt('/child/play/week/WORD_SEARCH', { 'GET /me/games/week/WORD_SEARCH': game });
@@ -185,6 +186,12 @@ describe('word search', () => {
     expect(cell(11)).toHaveClass('is-found');
     expect(screen.getByText('cat')).toBeInTheDocument();
     expect(await screen.findByRole('heading', { name: 'Hästi mängitud!' }, { timeout: 2000 })).toBeInTheDocument();
+  });
+
+  it('has no hint button when the parent turned hints off', async () => {
+    renderAt('/child/play/week/WORD_SEARCH', { 'GET /me/games/week/WORD_SEARCH': { ...game, hints: false } });
+    await screen.findByRole('group', { name: 'Tähtede ruudustik' });
+    expect(screen.queryByRole('button', { name: /Vihje/ })).toBeNull();
   });
 
   it('gives hints for a chosen word: its length, its first letter, then the whole word', async () => {

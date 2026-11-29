@@ -79,12 +79,16 @@ public final class GameDtos {
         }
     }
 
-    /** {@code options} only for CHOICE, {@code grid} only for WORD_SEARCH. */
-    public record GameResponse(GameMode mode, Long taskId, List<GameService.GameWord> words, GridView grid) {
+    /**
+     * {@code options} only for CHOICE, {@code grid} only for WORD_SEARCH; {@code hints} whether the hint
+     * button is shown.
+     */
+    public record GameResponse(GameMode mode, Long taskId, List<GameService.GameWord> words, GridView grid,
+                               boolean hints) {
 
         static GameResponse of(GameService.Game g) {
             return new GameResponse(g.mode(), g.taskId(), g.words(),
-                    g.grid() == null ? null : new GridView(g.grid().size(), g.grid().rows()));
+                    g.grid() == null ? null : new GridView(g.grid().size(), g.grid().rows()), g.hints());
         }
     }
 

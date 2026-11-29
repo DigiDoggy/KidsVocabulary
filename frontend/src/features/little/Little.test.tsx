@@ -28,6 +28,7 @@ function little(overrides: Partial<Little> = {}): Little {
     secondsLeft: 600,
     stickers: [],
     items: [],
+    hints: true,
     ...overrides,
   };
 }
@@ -134,6 +135,17 @@ describe('toddler area', () => {
     await userEvent.click(right);
     expect(right).toHaveClass('little-option--right');
     expect(api.called('POST', '/me/little/items')).toHaveLength(1);
+  });
+
+  it('does not wiggle the answer when the parent turned hints off', async () => {
+    vi.spyOn(Math, 'random').mockReturnValue(0);
+    renderAt('/child/little/find', { 'GET /me/little': little({ hints: false }) });
+
+    await screen.findByText(/Where is the letter/);
+    const wrong = screen.getAllByRole('button').find((b) => b.classList.contains('little-option') && b.textContent !== 'A')!;
+    await userEvent.click(wrong);
+    await userEvent.click(wrong);
+    expect(screen.getByRole('button', { name: 'A' })).not.toHaveClass('little-option--hint');
   });
 
   it('asks an Estonian child "Kus on … täht?" with three letters', async () => {

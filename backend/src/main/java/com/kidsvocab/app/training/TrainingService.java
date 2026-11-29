@@ -67,11 +67,17 @@ public class TrainingService {
         return loader.emojis(record);
     }
 
-    /** A session together with its rebuilt engine state. */
-    public record SessionView(SessionRecord record, TrainingSession session) {
+    /**
+     * A session together with its rebuilt engine state.
+     *
+     * @param hints whether the parent allows hints in this kind of training
+     */
+    public record SessionView(SessionRecord record, TrainingSession session, boolean hints) {
 
+        /** The current word; without hints no hint step is ever available. */
         public Optional<CurrentItem> current() {
-            return session.current();
+            return session.current().map(c -> hints ? c : new CurrentItem(c.wordId(), c.round(), c.position(),
+                    c.prompt(), c.hintMask(), false, c.roundSize(), c.remainingInRound()));
         }
 
         /** Points as they stand now; unsolved words count 0. */
@@ -143,20 +149,23 @@ public class TrainingService {
                 }
             }
         }
-        return new AnswerOutcome(result, new SessionView(record, session));
+        return new AnswerOutcome(result, new SessionView(record, session, hintsAllowed(record, child)));
     }
 
     @Transactional
     public SessionView hint(CurrentUser user, long sessionId, long weekWordId, int round) {
         SessionRecord record = activeSession(user, sessionId);
         Child child = childOf(record);
+        if (!hintsAllowed(record, child)) {
+            throw new AppException(Code.FORBIDDEN, "Hints are turned off for this training");
+        }
         TrainingSession session = loader.load(record, child);
         CurrentItem before = engine(() -> session.current().orElseThrow());
         engine(() -> session.hint(weekWordId, round));
         if (before.hintAvailable()) {
             append(record, SessionEvent.Kind.HINT, weekWordId, round, null);
         }
-        return new SessionView(record, session);
+        return new SessionView(record, session, true);
     }
 
     // --- internals -------------------------------------------------------------------------------
@@ -196,7 +205,12 @@ public class TrainingService {
     }
 
     private SessionView view(SessionRecord record, Child child) {
-        return new SessionView(record, loader.load(record, child));
+        return new SessionView(record, loader.load(record, child), hintsAllowed(record, child));
+    }
+
+    /** Garden reviews follow the garden switch, weekly first passes and practice the training switch. */
+    private static boolean hintsAllowed(SessionRecord record, Child child) {
+        return record.getKind() == SessionRecord.Kind.REVIEW ? child.getHints().garden() : child.getHints().training();
     }
 
     private SessionRecord viewableSession(CurrentUser user, long sessionId) {

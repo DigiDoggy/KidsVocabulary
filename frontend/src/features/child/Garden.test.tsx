@@ -60,6 +60,7 @@ const review: TrainingSession = {
   points: 0,
   maxPoints: 2,
   counts: false,
+  hints: true,
   words: [],
 };
 

@@ -162,7 +162,9 @@ function Player({ game, onAgain }: { game: Game; onAgain: () => void }) {
       </div>
       {game.mode === 'CHOICE' && <ChoiceGame {...props} />}
       {game.mode === 'SCRAMBLE' && <ScrambleGame {...props} />}
-      {game.mode === 'WORD_SEARCH' && game.grid && <WordSearchGame {...props} grid={game.grid} />}
+      {game.mode === 'WORD_SEARCH' && game.grid && (
+        <WordSearchGame {...props} grid={game.grid} hintsOn={game.hints} />
+      )}
     </div>
   );
 }
@@ -435,7 +437,14 @@ export function extendSelection(selection: number[], cell: number, size: number)
   return sameDirection && line.length > selection.length ? line : [cell];
 }
 
-function WordSearchGame({ words, feedback, onProgress, onDone, grid }: GameProps & { grid: { size: number; rows: string[] } }) {
+function WordSearchGame({
+  words,
+  feedback,
+  onProgress,
+  onDone,
+  grid,
+  hintsOn,
+}: GameProps & { grid: { size: number; rows: string[] }; hintsOn: boolean }) {
   const { t } = useI18n();
   const { home } = useChildContext();
   const lang = home.child.targetLang;
@@ -517,17 +526,19 @@ function WordSearchGame({ words, feedback, onProgress, onDone, grid }: GameProps
       <p className="muted game__hint" aria-live="polite">
         {choosingHint ? t('kid.hintPickWord') : t('kid.findHint')}
       </p>
-      <div className="search__tools">
-        <button
-          type="button"
-          className={`btn btn--ghost search__hint${choosingHint ? ' is-active' : ''}`}
-          aria-pressed={choosingHint}
-          disabled={allHinted && !choosingHint}
-          onClick={() => setChoosingHint(!choosingHint)}
-        >
-          <span aria-hidden="true">💡</span> {t('kid.hint')}
-        </button>
-      </div>
+      {hintsOn && (
+        <div className="search__tools">
+          <button
+            type="button"
+            className={`btn btn--ghost search__hint${choosingHint ? ' is-active' : ''}`}
+            aria-pressed={choosingHint}
+            disabled={allHinted && !choosingHint}
+            onClick={() => setChoosingHint(!choosingHint)}
+          >
+            <span aria-hidden="true">💡</span> {t('kid.hint')}
+          </button>
+        </div>
+      )}
       <ul className={`search__words${choosingHint ? ' is-choosing' : ''}`}>
         {words.map((w, i) => (
           <li key={w.id} className={found[w.id] ? `is-found colour-${i % FOUND_COLOURS}` : ''}>

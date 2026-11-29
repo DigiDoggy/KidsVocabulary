@@ -91,6 +91,10 @@ class GameIntegrationTest extends IntegrationTest {
         }
         JsonNode again = read(as(child, get("/api/v1/me/games/week/WORD_SEARCH")));
         assertThat(again.get("grid")).as("the grid is kept").isEqualTo(grid);
+        assertThat(search.get("hints").asBoolean()).isTrue();
+        assertThat(scramble.get("hints").asBoolean()).as("only the word search has hints").isFalse();
+        jdbc.update("update child set hints_word_search = false where id = ?", childId);
+        as(child, get("/api/v1/me/games/week/WORD_SEARCH")).andExpect(jsonPath("$.hints").value(false));
 
         as(child, get("/api/v1/me/games/week/TYPING")).andExpect(status().isBadRequest());
         assertThat(jdbc.queryForObject("select count(*) from training_session where week_id = ?", Integer.class, weekId))

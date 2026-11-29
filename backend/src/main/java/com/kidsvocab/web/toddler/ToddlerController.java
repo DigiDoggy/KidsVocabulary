@@ -52,13 +52,14 @@ public class ToddlerController {
     /**
      * @param secondsLeft seconds of play left today, {@code null} without a limit
      * @param items       letters (of {@code lettersLang}) and digits the child has met
+     * @param hints       whether the right answer wiggles after two misses
      */
     public record LittleResponse(boolean toddler, String nativeLang, String lettersLang, Set<ToddlerGame> games,
-                                 Integer secondsLeft, List<String> stickers, List<ItemView> items) {
+                                 Integer secondsLeft, List<String> stickers, List<ItemView> items, boolean hints) {
 
         static LittleResponse of(LittleView v) {
             return new LittleResponse(v.toddler(), v.child().getNativeLang(), v.lettersLang(), v.settings().games(),
-                    v.secondsLeft(), v.stickers(), ItemView.of(v.progress()));
+                    v.secondsLeft(), v.stickers(), ItemView.of(v.progress()), v.child().getHints().toddler());
         }
     }
 

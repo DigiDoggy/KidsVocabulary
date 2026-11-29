@@ -4,6 +4,7 @@ import com.kidsvocab.app.child.ChildService;
 import com.kidsvocab.app.child.ChildService.ChildData;
 import com.kidsvocab.domain.child.Child;
 import com.kidsvocab.domain.child.Gender;
+import com.kidsvocab.domain.child.Hints;
 import com.kidsvocab.domain.child.Level;
 import com.kidsvocab.security.CurrentUser;
 import jakarta.validation.Valid;
@@ -53,11 +54,19 @@ public class ChildController {
     }
 
     public record ChildResponse(long id, String name, LocalDate birthDate, Level level, Gender gender,
-                                String nativeLang, String targetLang, int defaultWeekSize) {
+                                String nativeLang, String targetLang, int defaultWeekSize, Hints hints) {
 
         static ChildResponse of(Child c) {
             return new ChildResponse(c.getId(), c.getName(), c.getBirthDate(), c.getLevel(), c.getGender(),
-                    c.getNativeLang(), c.getTargetLang(), c.getDefaultWeekSize());
+                    c.getNativeLang(), c.getTargetLang(), c.getDefaultWeekSize(), c.getHints());
+        }
+    }
+
+    public record HintsRequest(@NotNull Boolean training, @NotNull Boolean garden, @NotNull Boolean wordSearch,
+                               @NotNull Boolean toddler) {
+
+        Hints toHints() {
+            return new Hints(training, garden, wordSearch, toddler);
         }
     }
 
@@ -84,6 +93,13 @@ public class ChildController {
     @PreAuthorize("hasAuthority('MODE_PARENT')")
     public ChildResponse update(CurrentUser user, @PathVariable long id, @Valid @RequestBody ChildRequest request) {
         return ChildResponse.of(children.update(user, id, request.toData()));
+    }
+
+    @PutMapping("/{id}/hints")
+    @PreAuthorize("hasAuthority('MODE_PARENT')")
+    public ChildResponse updateHints(CurrentUser user, @PathVariable long id,
+                                     @Valid @RequestBody HintsRequest request) {
+        return ChildResponse.of(children.updateHints(user, id, request.toHints()));
     }
 
     @DeleteMapping("/{id}")

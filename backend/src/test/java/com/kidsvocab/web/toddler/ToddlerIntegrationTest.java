@@ -45,7 +45,10 @@ class ToddlerIntegrationTest extends IntegrationTest {
                 .andExpect(jsonPath("$.games.length()").value(4))
                 .andExpect(jsonPath("$.secondsLeft").value(600))
                 .andExpect(jsonPath("$.stickers.length()").value(0))
-                .andExpect(jsonPath("$.items.length()").value(0));
+                .andExpect(jsonPath("$.items.length()").value(0))
+                .andExpect(jsonPath("$.hints").value(true));
+        jdbc.update("update child set hints_toddler = false where id = ?", childId);
+        as(child, get("/api/v1/me/little")).andExpect(jsonPath("$.hints").value(false));
     }
 
     @Test

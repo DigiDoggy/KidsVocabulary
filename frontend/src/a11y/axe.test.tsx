@@ -15,7 +15,7 @@ async function expectNoViolations() {
   expect(problems).toEqual([]);
 }
 
-const child = { id: 7, name: 'Mari', birthDate: '2018-05-04', level: 'A1', nativeLang: 'et', targetLang: 'en', defaultWeekSize: 2 };
+const child = { id: 7, name: 'Mari', birthDate: '2018-05-04', level: 'A1', nativeLang: 'et', targetLang: 'en', defaultWeekSize: 2, hints: { training: true, garden: true, wordSearch: true, toddler: true } };
 const { thisMonday } = weekStarts(account.timezone);
 const words = [
   { id: 1, conceptId: 11, source: 'CARRY_OVER', prompt: 'koer', answer: 'dog', extraAnswers: [], points: null, outcome: null },

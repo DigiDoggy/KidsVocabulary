@@ -139,6 +139,52 @@ class TrainingIntegrationTest extends IntegrationTest {
     }
 
     @Test
+    void parentCanTurnTrainingHintsOff() throws Exception {
+        as(parent, get("/api/v1/children/" + childId))
+                .andExpect(jsonPath("$.hints.training").value(true))
+                .andExpect(jsonPath("$.hints.toddler").value(true));
+        as(parent, put("/api/v1/children/" + childId + "/hints"),
+                Map.of("training", false, "garden", true, "wordSearch", true, "toddler", true))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.hints.training").value(false))
+                .andExpect(jsonPath("$.hints.garden").value(true));
+        long weekId = launchWeek(0, 3);
+
+        JsonNode s = read(as(child, post("/api/v1/weeks/" + weekId + "/sessions"))
+                .andExpect(jsonPath("$.hints").value(false))
+                .andExpect(jsonPath("$.current.hintAvailable").value(false)));
+        long sessionId = s.get("id").asLong();
+        Map<String, Object> hint = Map.of("weekWordId", s.get("current").get("wordId").asLong(), "round", 1);
+        as(child, post("/api/v1/sessions/" + sessionId + "/hint"), hint)
+                .andExpect(status().isForbidden());
+        assertThat(answerCurrent(sessionId, true).get("next").get("hintAvailable").asBoolean()).isFalse();
+
+        // turned back on, the same session offers hints again
+        as(parent, put("/api/v1/children/" + childId + "/hints"),
+                Map.of("training", true, "garden", true, "wordSearch", true, "toddler", true))
+                .andExpect(status().isOk());
+        as(child, get("/api/v1/sessions/" + sessionId))
+                .andExpect(jsonPath("$.hints").value(true))
+                .andExpect(jsonPath("$.current.hintAvailable").value(true));
+        as(child, post("/api/v1/sessions/" + sessionId + "/hint"),
+                Map.of("weekWordId", current(sessionId).get("wordId").asLong(), "round", 1))
+                .andExpect(status().isOk());
+    }
+
+    @Test
+    void hintSettingsBelongToTheParent() throws Exception {
+        Map<String, Object> off = Map.of("training", false, "garden", false, "wordSearch", false, "toddler", false);
+        as(parent, put("/api/v1/children/" + childId + "/hints"), Map.of("training", false))
+                .andExpect(status().isBadRequest());
+        as(child, put("/api/v1/children/" + childId + "/hints"), off)
+                .andExpect(status().isForbidden());
+        as(register(), put("/api/v1/children/" + childId + "/hints"), off)
+                .andExpect(status().isNotFound());
+        as(parent, get("/api/v1/children/" + childId))
+                .andExpect(jsonPath("$.hints.training").value(true));
+    }
+
+    @Test
     void trainingCanBeInterruptedAndResumed() throws Exception {
         long weekId = launchWeek(0, 3);
         long sessionId = startSession(weekId);
