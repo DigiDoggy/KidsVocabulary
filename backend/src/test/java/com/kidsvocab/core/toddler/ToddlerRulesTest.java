@@ -36,6 +36,8 @@ class ToddlerRulesTest {
         assertThat(p.status()).isEqualTo(ItemStatus.KNOWN);
         p = p.answered(false);
         assertThat(p.lastResults()).as("only the last three are kept").isEqualTo("110");
+        assertThat(p.status()).as("the latest tap was wrong").isEqualTo(ItemStatus.HARD);
+        p = p.answered(true);
         assertThat(p.status()).isEqualTo(ItemStatus.SEEN);
     }
 

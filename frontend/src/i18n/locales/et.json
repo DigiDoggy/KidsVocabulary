@@ -455,13 +455,16 @@
     "games": {
       "LETTER_INTRO": "Tähed",
       "FIND_LETTER": "Leia täht",
-      "NUMBERS": "Numbrid"
+      "NUMBERS": "Numbrid",
+      "FIND_NUMBER": "Leia number"
     },
     "album": "Kleepsud",
     "albumEmpty": "Siia tulevad sinu kleepsud",
     "albumPage": "Lehekülg {page}",
     "whereIs": "Kus on",
     "whereIsAfter": "täht",
+    "whereIsNumber": "Kus on",
+    "whereIsNumberAfter": "",
     "findAmount": "Leia sama palju",
     "howMany": "Mitu?",
     "listen": "Kuula veel kord",
@@ -504,6 +507,7 @@
     "digits": "Numbrid",
     "status": {
       "NOT_MET": "pole veel kohanud",
+      "HARD": "ajab segi",
       "SEEN": "nähtud",
       "KNOWN": "teab"
     },

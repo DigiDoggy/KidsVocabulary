@@ -161,7 +161,7 @@ function ToddlerBody({ child, initial }: { child: Child; initial: ToddlerReport 
   );
 }
 
-const STATUS_ORDER: ToddlerItemStatus[] = ['NOT_MET', 'SEEN', 'KNOWN'];
+const STATUS_ORDER: ToddlerItemStatus[] = ['NOT_MET', 'HARD', 'SEEN', 'KNOWN'];
 
 function ToddlerProgress({ report }: { report: ToddlerReport }) {
   const { t } = useI18n();

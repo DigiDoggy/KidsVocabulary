@@ -78,35 +78,39 @@ export const NEW_LETTERS_AT_ONCE = 2;
 /** Misses counted per letter at most: each one makes the letter come back more often. */
 export const MAX_MISSES = 3;
 
+/** How likely each item is to be asked next; `order` is the order in which new items are met. */
+function itemWeights(
+  order: string[],
+  statuses: Map<string, ToddlerItemStatus>,
+  misses: ReadonlyMap<string, number>,
+): Map<string, number> {
+  const newOnes = new Set(order.filter((i) => !statuses.has(i) && !misses.get(i)).slice(0, NEW_LETTERS_AT_ONCE));
+  const weights = new Map<string, number>();
+  for (const item of order) {
+    const status = statuses.get(item);
+    const base = status === 'KNOWN' ? 1 : status ? 3 : newOnes.has(item) ? 2 : 0;
+    const missed = Math.min(MAX_MISSES, misses.get(item) ?? 0);
+    weights.set(item, base + 3 * missed);
+  }
+  return weights;
+}
+
 /**
  * How likely each letter is to be asked next in "find the letter". A letter the child is still learning
- * (seen, not yet known) counts 3, a known one 1 (it still comes back now and then), the next few letters the
- * child has never met 2, and every recent miss adds 3. `misses` is kept by the game across rounds: a wrong
- * first tap adds one, a right one takes one away.
+ * (seen or mixed up, not yet known) counts 3, a known one 1 (it still comes back now and then), the next few
+ * letters the child has never met 2, and every recent miss adds 3. `misses` is kept by the game across rounds:
+ * a wrong first tap adds one, a right one takes one away.
  */
 export function letterWeights(
   alphabet: Alphabet,
   statuses: Map<string, ToddlerItemStatus>,
   misses: ReadonlyMap<string, number> = new Map(),
 ): Map<string, number> {
-  const playable = alphabet.letters.filter((l) => l.sound !== false);
-  const newOnes = new Set(
-    playable
-      .filter((l) => !statuses.has(l.lower) && !misses.get(l.lower))
-      .slice(0, NEW_LETTERS_AT_ONCE)
-      .map((l) => l.lower),
-  );
-  const weights = new Map<string, number>();
-  for (const l of playable) {
-    const status = statuses.get(l.lower);
-    const base = status === 'KNOWN' ? 1 : status ? 3 : newOnes.has(l.lower) ? 2 : 0;
-    const missed = Math.min(MAX_MISSES, misses.get(l.lower) ?? 0);
-    weights.set(l.lower, base + 3 * missed);
-  }
-  return weights;
+  const playable = alphabet.letters.filter((l) => l.sound !== false).map((l) => l.lower);
+  return itemWeights(playable, statuses, misses);
 }
 
-/** Counts a first tap in "find the letter": a miss makes the letter come back more often, a hit less. */
+/** Counts a first tap in "find the letter" or "find the number": a miss brings the item back more often, a hit less. */
 export function countAnswer(misses: Map<string, number>, letter: string, right: boolean) {
   const now = misses.get(letter) ?? 0;
   const next = right ? Math.max(0, now - 1) : Math.min(MAX_MISSES, now + 1);
@@ -179,4 +183,36 @@ export function numberTask(max: number, previous: number | null, random: Random 
     options: shuffled([answer, ...others], random),
     emoji: pickOne(COUNTABLES, random),
   };
+}
+
+/** Digits in the order a child meets them in "find the number": 1 to 9, then 0. */
+export const DIGIT_ORDER = [...DIGITS.slice(1), '0'];
+/** Digits that look alike: not offered together until both are known. */
+const DIGIT_LOOKALIKES = [['6', '9']];
+
+export interface DigitTask {
+  target: string;
+  options: string[];
+}
+
+/**
+ * The next "find the number" task: a digit weighted like the letters (learning and missed digits more often,
+ * new ones in DIGIT_ORDER), never the previous one, with other digits to pick from.
+ */
+export function digitTask(
+  statuses: Map<string, ToddlerItemStatus>,
+  optionCount: number,
+  previous: string | null,
+  random: Random = Math.random,
+  misses: ReadonlyMap<string, number> = new Map(),
+): DigitTask {
+  const known = (d: string) => statuses.get(d) === 'KNOWN';
+  const candidates = [...itemWeights(DIGIT_ORDER, statuses, misses)].filter(([d, w]) => w > 0 && d !== previous);
+  const target = pickWeighted(candidates, random);
+  const lookalike = (d: string) => DIGIT_LOOKALIKES.some((g) => g.includes(d) && g.includes(target));
+  const distractors = shuffled(
+    DIGITS.filter((d) => d !== target && (!lookalike(d) || (known(d) && known(target)))),
+    random,
+  ).slice(0, optionCount - 1);
+  return { target, options: shuffled([target, ...distractors], random) };
 }

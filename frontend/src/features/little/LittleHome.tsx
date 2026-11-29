@@ -5,9 +5,19 @@ import { usePageTitle } from '../../lib/a11y';
 import { useLittle } from './LittleLayout';
 import { TimeUp } from './LittleParts';
 
-export const LITTLE_GAMES: ToddlerGame[] = ['LETTER_INTRO', 'FIND_LETTER', 'NUMBERS'];
-export const GAME_ICONS: Record<ToddlerGame, string> = { LETTER_INTRO: '🔤', FIND_LETTER: '🔍', NUMBERS: '🔢' };
-const GAME_PATHS: Record<ToddlerGame, string> = { LETTER_INTRO: 'letters', FIND_LETTER: 'find', NUMBERS: 'numbers' };
+export const LITTLE_GAMES: ToddlerGame[] = ['LETTER_INTRO', 'FIND_LETTER', 'NUMBERS', 'FIND_NUMBER'];
+export const GAME_ICONS: Record<ToddlerGame, string> = {
+  LETTER_INTRO: '🔤',
+  FIND_LETTER: '🔍',
+  NUMBERS: '🔢',
+  FIND_NUMBER: '🔟',
+};
+const GAME_PATHS: Record<ToddlerGame, string> = {
+  LETTER_INTRO: 'letters',
+  FIND_LETTER: 'find',
+  NUMBERS: 'numbers',
+  FIND_NUMBER: 'find-number',
+};
 
 export function LittleHome() {
   const { t } = useI18n();

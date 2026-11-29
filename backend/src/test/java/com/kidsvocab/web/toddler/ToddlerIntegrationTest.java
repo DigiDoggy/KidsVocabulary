@@ -42,7 +42,7 @@ class ToddlerIntegrationTest extends IntegrationTest {
                 .andExpect(jsonPath("$.toddler").value(true))
                 .andExpect(jsonPath("$.nativeLang").value("ru"))
                 .andExpect(jsonPath("$.lettersLang").value("ru"))
-                .andExpect(jsonPath("$.games.length()").value(3))
+                .andExpect(jsonPath("$.games.length()").value(4))
                 .andExpect(jsonPath("$.secondsLeft").value(600))
                 .andExpect(jsonPath("$.stickers.length()").value(0))
                 .andExpect(jsonPath("$.items.length()").value(0));
@@ -74,7 +74,7 @@ class ToddlerIntegrationTest extends IntegrationTest {
         item("LETTER", "b", "RIGHT");
         item("LETTER", "b", "RIGHT");
         item("LETTER", "b", "RIGHT").andExpect(jsonPath("$.status").value("KNOWN"));
-        item("LETTER", "a", "WRONG").andExpect(jsonPath("$.status").value("SEEN"));
+        item("LETTER", "a", "WRONG").andExpect(jsonPath("$.status").value("HARD"));
         item("DIGIT", "3", "RIGHT").andExpect(jsonPath("$.status").value("SEEN"));
 
         as(child, get("/api/v1/me/little"))
@@ -84,7 +84,8 @@ class ToddlerIntegrationTest extends IntegrationTest {
                 .andExpect(jsonPath("$.items[2].item").value("b"))
                 .andExpect(jsonPath("$.items[2].status").value("KNOWN"));
         as(parent, get("/api/v1/children/" + childId + "/little"))
-                .andExpect(jsonPath("$.items.length()").value(3));
+                .andExpect(jsonPath("$.items.length()").value(3))
+                .andExpect(jsonPath("$.items[1].status").value("HARD"));
 
         // back to the native language: English letters are kept but not shown
         saveSettings(childId, Map.of("area", "AUTO", "lettersLang", "ru", "dailyMinutes", 10,
@@ -144,6 +145,18 @@ class ToddlerIntegrationTest extends IntegrationTest {
 
         saveSettings(childId, Map.of("area", "AUTO", "dailyMinutes", 10, "games", List.of("LETTER_INTRO")));
         as(child, post("/api/v1/me/little/rounds"), Map.of("game", "NUMBERS")).andExpect(status().isConflict());
+    }
+
+    @Test
+    void findTheNumberIsOnByDefaultAndCountsForTheDigits() throws Exception {
+        as(parent, get("/api/v1/children/" + childId + "/little"))
+                .andExpect(jsonPath("$.games", org.hamcrest.Matchers.hasItem("FIND_NUMBER")));
+        item("DIGIT", "7", "WRONG").andExpect(jsonPath("$.status").value("HARD"));
+        item("DIGIT", "7", "RIGHT").andExpect(jsonPath("$.status").value("SEEN"));
+        as(child, post("/api/v1/me/little/rounds"), Map.of("game", "FIND_NUMBER")).andExpect(status().isOk());
+        as(parent, get("/api/v1/children/" + childId + "/little"))
+                .andExpect(jsonPath("$.items[0].item").value("7"))
+                .andExpect(jsonPath("$.items[0].status").value("SEEN"));
     }
 
     @Test

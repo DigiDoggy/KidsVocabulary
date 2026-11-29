@@ -342,10 +342,11 @@ export interface Garden {
 
 // --- toddler area ------------------------------------------------------------------------------------
 
-export type ToddlerGame = 'LETTER_INTRO' | 'FIND_LETTER' | 'NUMBERS';
+export type ToddlerGame = 'LETTER_INTRO' | 'FIND_LETTER' | 'NUMBERS' | 'FIND_NUMBER';
 export type ToddlerArea = 'AUTO' | 'TODDLER' | 'SCHOOL';
 export type ToddlerItemKind = 'LETTER' | 'DIGIT';
-export type ToddlerItemStatus = 'NOT_MET' | 'SEEN' | 'KNOWN';
+/** HARD: the latest first tap was wrong (the child mixes it up). */
+export type ToddlerItemStatus = 'NOT_MET' | 'HARD' | 'SEEN' | 'KNOWN';
 export type ToddlerResult = 'SEEN' | 'RIGHT' | 'WRONG';
 
 export interface ToddlerItem {

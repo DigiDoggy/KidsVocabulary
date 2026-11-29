@@ -9,7 +9,8 @@ import java.util.stream.Collectors;
 public enum ToddlerGame {
     LETTER_INTRO,
     FIND_LETTER,
-    NUMBERS;
+    NUMBERS,
+    FIND_NUMBER;
 
     /** Reads a stored comma-separated list; unknown codes (from a newer version) are skipped. */
     public static Set<ToddlerGame> parse(String stored) {

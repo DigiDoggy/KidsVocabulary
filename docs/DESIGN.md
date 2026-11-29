@@ -726,6 +726,13 @@ there are no week points, no monthly result and no "wrong". Ideally a parent sit
   turn; each recent first-tap miss adds 3 (at most 3 misses). A miss counts one up, a right first tap one down;
   the counts live while the game is open, across rounds. The previous letter is never asked twice in a row.
   Letters that look alike (Russian sha/shcha, b/d, O/Q) are not offered together until both are "known".
+- **Find the number (added 2026-11-29).** Works like "find the letter" with digits 0-9: the digit is only
+  heard (Estonian "Kus on" + digit, reusing the existing clips; `little.whereIsNumber`), three digits to pick
+  from. Digits are weighted like letters (`digitTask`): new ones in the order 1-9, then 0; 6 and 9 are not
+  offered together until both are known. First taps count for the same digit progress as the numbers game.
+- **Parent report: "mixes up" (added 2026-11-29).** `ItemStatus.HARD` when the latest first tap on a letter
+  or digit was wrong; the parent card shows it in red next to "seen" and "knows". V12 switches the new game
+  on for every child that already has settings.
 - **Numbers as amounts.** A digit and two or three groups of dots or objects; the child taps the group
   that matches (and the reverse: a group and two digits). Up to 3 first, then up to 5, then up to 10.
 

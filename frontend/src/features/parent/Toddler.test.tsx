@@ -29,6 +29,7 @@ const report: ToddlerReport = {
     { kind: 'LETTER', item: 'a', status: 'KNOWN' },
     { kind: 'LETTER', item: 'b', status: 'SEEN' },
     { kind: 'DIGIT', item: '3', status: 'KNOWN' },
+    { kind: 'DIGIT', item: '6', status: 'HARD' },
   ],
 };
 
@@ -66,6 +67,8 @@ describe('toddler card (parent)', () => {
     expect(box.getByText('B: seen')).toBeInTheDocument();
     expect(box.getByText('Õ: not met yet')).toBeInTheDocument();
     expect(box.getByText('3: knows')).toBeInTheDocument();
+    expect(box.getByText('6: mixes up')).toBeInTheDocument();
+    expect(box.getByLabelText(/Find the number/)).not.toBeChecked();
 
     expect(box.getByText('Left today: 5 min')).toBeInTheDocument();
     await userEvent.click(box.getByRole('button', { name: '+10 minutes' }));

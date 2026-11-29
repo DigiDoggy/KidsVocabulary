@@ -455,13 +455,16 @@
     "games": {
       "LETTER_INTRO": "Letters",
       "FIND_LETTER": "Find the letter",
-      "NUMBERS": "Numbers"
+      "NUMBERS": "Numbers",
+      "FIND_NUMBER": "Find the number"
     },
     "album": "Stickers",
     "albumEmpty": "Your stickers will live here",
     "albumPage": "Page {page}",
     "whereIs": "Where is the letter",
     "whereIsAfter": "",
+    "whereIsNumber": "Where is number",
+    "whereIsNumberAfter": "",
     "findAmount": "Find this many",
     "howMany": "How many?",
     "listen": "Listen again",
@@ -504,6 +507,7 @@
     "digits": "Digits",
     "status": {
       "NOT_MET": "not met yet",
+      "HARD": "mixes up",
       "SEEN": "seen",
       "KNOWN": "knows"
     },

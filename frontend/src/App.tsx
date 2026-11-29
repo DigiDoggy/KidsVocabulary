@@ -10,6 +10,7 @@ import { GamePage } from './features/child/GamePage';
 import { GardenPage } from './features/child/GardenPage';
 import { TrainingPage } from './features/child/TrainingPage';
 import { FindLetter } from './features/little/FindLetter';
+import { FindNumber } from './features/little/FindNumber';
 import { LetterIntro } from './features/little/LetterIntro';
 import { LittleHome } from './features/little/LittleHome';
 import { LittleLayout } from './features/little/LittleLayout';
@@ -67,6 +68,7 @@ export function AppRoutes() {
           <Route path="letters" element={<LetterIntro />} />
           <Route path="find" element={<FindLetter />} />
           <Route path="numbers" element={<NumbersGame />} />
+          <Route path="find-number" element={<FindNumber />} />
           <Route path="stickers" element={<StickerAlbum />} />
         </Route>
       </Route>

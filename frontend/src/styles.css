@@ -2550,6 +2550,11 @@ h1,
   color: var(--muted);
 }
 
+.toddler-cell--HARD {
+  background: var(--error-bg);
+  color: var(--error);
+}
+
 .toddler-cell--SEEN {
   background: var(--warn-bg);
   color: var(--warn);

@@ -2,7 +2,8 @@ package com.kidsvocab.core.toddler;
 
 /**
  * The child's latest first-tap results for one letter or digit, oldest first, at most {@link #KEPT}.
- * A row exists once the child has met the item; it is known when the last {@link #KEPT} answers were right.
+ * A row exists once the child has met the item; it is known when the last {@link #KEPT} answers were right and
+ * hard when the latest answer was wrong.
  *
  * @param lastResults '1' for a right first tap, '0' for a wrong one
  */
@@ -27,6 +28,9 @@ public record ItemProgress(String lastResults) {
     }
 
     public ItemStatus status() {
-        return lastResults.equals("1".repeat(KEPT)) ? ItemStatus.KNOWN : ItemStatus.SEEN;
+        if (lastResults.equals("1".repeat(KEPT))) {
+            return ItemStatus.KNOWN;
+        }
+        return lastResults.endsWith("0") ? ItemStatus.HARD : ItemStatus.SEEN;
     }
 }

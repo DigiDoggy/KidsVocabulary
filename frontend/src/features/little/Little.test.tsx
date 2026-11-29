@@ -5,7 +5,16 @@ import { resetHttpState } from '../../api/http';
 import type { Little } from '../../api/types';
 import { App } from '../../App';
 import { childTokens, mockApi } from '../../test/mockApi';
-import { alphabetFor, countAnswer, letterTask, letterWeights, maxAmount, numberTask, statusMap } from './alphabet';
+import {
+  alphabetFor,
+  countAnswer,
+  digitTask,
+  letterTask,
+  letterWeights,
+  maxAmount,
+  numberTask,
+  statusMap,
+} from './alphabet';
 
 const child = { id: 7, name: 'Timo', nativeLang: 'en', targetLang: 'de', gender: null, toddler: true };
 const home = { child, week: null, month: null };
@@ -160,6 +169,47 @@ describe('toddler area', () => {
     expect(screen.getByRole('button', { name: /Again/ })).toBeInTheDocument();
   });
 
+  it('asks for a digit only by sound and records the first tap for that digit', async () => {
+    // with random() = 0 the first new digit, 1, is asked
+    vi.spyOn(Math, 'random').mockReturnValue(0);
+    const api = renderAt('/child/little/find-number', { 'GET /me/little': little({ games: ['FIND_NUMBER'] }) });
+
+    const prompt = await screen.findByText(/Where is number/);
+    expect(prompt.textContent).toBe('Where is number …?');
+    const options = screen.getAllByRole('button').filter((b) => b.classList.contains('little-option'));
+    expect(options).toHaveLength(3);
+    const wrong = options.find((b) => b.textContent !== '1')!;
+    await userEvent.click(wrong);
+    await waitFor(() => expect(api.called('POST', '/me/little/items')).toHaveLength(1));
+    expect(api.called('POST', '/me/little/items')[0].body).toEqual({ kind: 'DIGIT', item: '1', result: 'WRONG' });
+
+    await userEvent.click(screen.getByRole('button', { name: '1' }));
+    expect(screen.getByRole('button', { name: '1' })).toHaveClass('little-option--right');
+    expect(api.called('POST', '/me/little/items')).toHaveLength(1);
+  });
+
+  it('plays a find-the-number round of five and gives a sticker at the end', async () => {
+    vi.useFakeTimers({ shouldAdvanceTime: true });
+    const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime });
+    const api = renderAt('/child/little/find-number');
+
+    for (let i = 0; i < 5; i++) {
+      await screen.findByText(/Where is number/);
+      const items = api.called('POST', '/me/little/items').length;
+      // the asked digit is the only one the next right tap is recorded for: try each option once
+      for (const option of screen.getAllByRole('button').filter((b) => b.classList.contains('little-option'))) {
+        if (option.classList.contains('little-option--right')) break;
+        await user.click(option);
+      }
+      expect(api.called('POST', '/me/little/items').length).toBe(items + 1);
+      await act(() => vi.advanceTimersByTimeAsync(1500));
+    }
+
+    expect(await screen.findByRole('heading', { name: 'Well done!' })).toBeInTheDocument();
+    expect(api.called('POST', '/me/little/rounds')[0].body).toEqual({ game: 'FIND_NUMBER' });
+    expect(api.called('POST', '/me/little/items').every((c) => (c.body as { kind: string }).kind === 'DIGIT')).toBe(true);
+  });
+
   it('reports play time while the screen is open', async () => {
     vi.useFakeTimers({ shouldAdvanceTime: true });
     const api = renderAt('/child/little');
@@ -256,6 +306,50 @@ describe('toddler tasks', () => {
       return hits / 400;
     };
     expect(share(new Map([['b', 3]]))).toBeGreaterThan(share(new Map()) * 2);
+  });
+
+  it('asks digits from 1 up, brings mixed-up ones back and keeps 6 and 9 apart until both are known', () => {
+    let seed = 3;
+    const random = () => ((seed = (seed * 9301 + 49297) % 233280) / 233280);
+    const asked = new Set<string>();
+    let previous: string | null = null;
+    for (let i = 0; i < 100; i++) {
+      const task = digitTask(new Map(), 3, previous, random);
+      expect(task.target).not.toBe(previous);
+      expect(task.options).toHaveLength(3);
+      expect(new Set(task.options).size).toBe(3);
+      expect(task.options).toContain(task.target);
+      asked.add(task.target);
+      previous = task.target;
+    }
+    expect([...asked].sort()).toEqual(['1', '2']);
+
+    const statuses = statusMap(
+      [
+        { kind: 'DIGIT', item: '6', status: 'HARD' },
+        { kind: 'DIGIT', item: '9', status: 'SEEN' },
+      ],
+      'DIGIT',
+    );
+    for (let i = 0; i < 50; i++) {
+      const task = digitTask(statuses, 3, null, random);
+      if (task.target === '6') expect(task.options).not.toContain('9');
+    }
+    const bothKnown = statusMap(
+      ['6', '9'].map((item) => ({ kind: 'DIGIT' as const, item, status: 'KNOWN' as const })),
+      'DIGIT',
+    );
+    let together = false;
+    for (let i = 0; i < 200 && !together; i++) {
+      const task = digitTask(bothKnown, 3, null, random);
+      together = task.options.includes('6') && task.options.includes('9');
+    }
+    expect(together).toBe(true);
+
+    const misses = new Map([['7', 3]]);
+    let sevens = 0;
+    for (let i = 0; i < 200; i++) if (digitTask(new Map(), 3, null, random, misses).target === '7') sevens++;
+    expect(sevens).toBeGreaterThan(100);
   });
 
   it('grows the amounts with the digits the child knows', () => {

@@ -497,13 +497,16 @@
     "games": {
       "LETTER_INTRO": "Буквы",
       "FIND_LETTER": "Найди букву",
-      "NUMBERS": "Цифры"
+      "NUMBERS": "Цифры",
+      "FIND_NUMBER": "Найди цифру"
     },
     "album": "Наклейки",
     "albumEmpty": "Здесь будут твои наклейки",
     "albumPage": "Страница {page}",
     "whereIs": "Где буква",
     "whereIsAfter": "",
+    "whereIsNumber": "Где цифра",
+    "whereIsNumberAfter": "",
     "findAmount": "Найди столько же",
     "howMany": "Сколько?",
     "listen": "Послушать ещё раз",
@@ -550,6 +553,7 @@
     "digits": "Цифры",
     "status": {
       "NOT_MET": "ещё не было",
+      "HARD": "путает",
       "SEEN": "встречалась",
       "KNOWN": "знает"
     },
