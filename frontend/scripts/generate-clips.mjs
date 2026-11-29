@@ -26,8 +26,8 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const LANGUAGES = ['et'];
-/** prompts spoken in the child's UI language (see FindLetter and NumbersGame) */
-const PROMPT_KEYS = ['whereIs', 'findAmount', 'howMany'];
+/** prompts spoken in the child's UI language (see FindLetter, FindNumber and NumbersGame) */
+const PROMPT_KEYS = ['whereIs', 'whereIsNumber', 'findAmount', 'howMany'];
 const PARALLEL = 4;
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');

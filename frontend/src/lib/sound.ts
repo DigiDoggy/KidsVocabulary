@@ -268,6 +268,25 @@ function sayToEnd(text: string, lang: string): Promise<void> {
 }
 
 /**
+ * The clips that say a text: its own clip, otherwise the longest runs of its words that have clips
+ * ("kus on number" = "kus on" + "number"). Empty when some word has no clip.
+ */
+function clipFiles(text: string, clips: Clips): string[] {
+  if (!clips) return [];
+  if (clips[text]) return [clips[text]];
+  const words = text.split(/\s+/).filter(Boolean);
+  const files: string[] = [];
+  for (let i = 0; i < words.length; ) {
+    let end = words.length;
+    while (end > i && !clips[words.slice(i, end).join(' ')]) end--;
+    if (end === i) return [];
+    files.push(clips[words.slice(i, end).join(' ')]);
+    i = end;
+  }
+  return files;
+}
+
+/**
  * Speaks several parts one after another, each in its own language (a prompt, then a letter): a
  * pre-generated clip when there is one, otherwise the browser voice. A new call stops the previous one.
  */
@@ -279,9 +298,16 @@ export function speakAll(parts: { text: string; lang: string }[]) {
       if (!part.text) continue;
       const clips = await clipsFor(part.lang);
       if (run !== speechRun) return;
-      const file = clips?.[part.text.toLocaleLowerCase(part.lang)];
-      const url = file ? `/sounds/${part.lang}/${file}` : null;
-      const played = url ? await playToEnd(url) : false;
+      const files = clipFiles(part.text.toLocaleLowerCase(part.lang), clips);
+      const urls = files.map((f) => `/sounds/${part.lang}/${f}`);
+      let played = urls.length > 0;
+      let url: string | null = null;
+      for (const u of urls) {
+        if (await playToEnd(u)) continue;
+        played = false;
+        url = u;
+        break;
+      }
       if (run !== speechRun) return;
       if (played) continue;
       if (url) reportMissing(url, `Sound clip ${url} for "${part.text}" could not be played.`);

@@ -67,6 +67,30 @@ describe('speakAll', () => {
     await waitFor(() => expect(spoken).toEqual(['voice:Where is the letter', 'clip:/sounds/et/f1.mp3']));
   });
 
+  it('puts a phrase without its own clip together from the clips of its words', async () => {
+    const spoken = stubSpeech();
+    stubAudio(spoken);
+    vi.spyOn(globalThis, 'fetch').mockResolvedValue(
+      new Response(JSON.stringify({ 'kus on': 'k.wav', number: 'n.wav', '5': '5.wav' }), { status: 200 }),
+    );
+
+    speakAll([
+      { text: 'Kus on number', lang: 'et' },
+      { text: '5', lang: 'et' },
+      { text: 'kus on kass', lang: 'et' },
+      { text: 'cat', lang: 'en' },
+    ]);
+
+    await waitFor(() =>
+      expect(spoken).toEqual([
+        'clip:/sounds/et/k.wav',
+        'clip:/sounds/et/n.wav',
+        'clip:/sounds/et/5.wav',
+        'voice:cat',
+      ]),
+    );
+  });
+
   it('stays silent for a text without a clip in a language without a voice', async () => {
     const spoken = stubSpeech();
     stubAudio(spoken);
