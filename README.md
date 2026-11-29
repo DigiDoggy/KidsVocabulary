@@ -1,5 +1,8 @@
 # KidsVocabulary
 
+[![Tests](https://github.com/DigiDoggy/KidsVocabulary/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/DigiDoggy/KidsVocabulary/actions/workflows/tests.yml)
+[![Build](https://github.com/DigiDoggy/KidsVocabulary/actions/workflows/build.yml/badge.svg?branch=main)](https://github.com/DigiDoggy/KidsVocabulary/actions/workflows/build.yml)
+
 A web application that helps children learn foreign-language words, with a focus on spelling.
 
 > **About this project.** KidsVocabulary is a personal project, made for my own family's use. It was built
