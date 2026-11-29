@@ -117,6 +117,31 @@ class GeminiWordSuggestionProviderTest {
     }
 
     @Test
+    void asksForAPicture() {
+        server.expect(requestTo(URL))
+                .andExpect(jsonPath("$.generationConfig.responseSchema.properties.emoji.type").value("STRING"))
+                .andExpect(jsonPath("$.systemInstruction.parts[0].text").value(
+                        org.hamcrest.Matchers.containsString("picture for a word")))
+                .andExpect(jsonPath("$.contents[0].parts[0].text").value(org.hamcrest.Matchers.allOf(
+                        org.hamcrest.Matchers.containsString("Word (German): Hund"),
+                        org.hamcrest.Matchers.containsString("Translation (Estonian): koer"),
+                        org.hamcrest.Matchers.containsString("Not these: X"))))
+                .andRespond(withSuccess(geminiAnswer("{\\\"emoji\\\": \\\"Y\\\"}"), MediaType.APPLICATION_JSON));
+
+        assertThat(provider.picture(new PictureRequest("Hund", "de", "koer", "et", List.of("X")))).isEqualTo("Y");
+        server.verify();
+
+        server.reset();
+        server.expect(requestTo(URL))
+                .andExpect(jsonPath("$.contents[0].parts[0].text").value(
+                        org.hamcrest.Matchers.not(org.hamcrest.Matchers.containsString("Not these"))))
+                .andRespond(withSuccess(geminiAnswer("{\\\"letters\\\": \\\"abc\\\"}"), MediaType.APPLICATION_JSON));
+        assertThatThrownBy(() -> provider.picture(new PictureRequest("Hund", "de", "koer", "et", List.of())))
+                .isInstanceOfSatisfying(ProviderException.class,
+                        e -> assertThat(e.kind()).isEqualTo(ProviderException.Kind.INVALID_RESPONSE));
+    }
+
+    @Test
     void mapsRateLimitAndServerErrors() {
         server.expect(requestTo(URL)).andRespond(withStatus(HttpStatus.TOO_MANY_REQUESTS));
         assertKind(ProviderException.Kind.RATE_LIMITED);

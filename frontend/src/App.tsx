@@ -9,6 +9,12 @@ import { ChildLayout } from './features/child/ChildLayout';
 import { GamePage } from './features/child/GamePage';
 import { GardenPage } from './features/child/GardenPage';
 import { TrainingPage } from './features/child/TrainingPage';
+import { FindLetter } from './features/little/FindLetter';
+import { LetterIntro } from './features/little/LetterIntro';
+import { LittleHome } from './features/little/LittleHome';
+import { LittleLayout } from './features/little/LittleLayout';
+import { NumbersGame } from './features/little/NumbersGame';
+import { StickerAlbum } from './features/little/StickerAlbum';
 import { ChildFormPage } from './features/parent/ChildFormPage';
 import { ChildPage } from './features/parent/ChildPage';
 import { GameTaskPage } from './features/parent/GameTaskPage';
@@ -56,6 +62,13 @@ export function AppRoutes() {
         <Route path="garden/water" element={<TrainingPage key="garden" source="garden" />} />
         <Route path="play/week/:mode" element={<GamePage key="week" source="week" />} />
         <Route path="play/task/:taskId" element={<GamePage key="task" source="task" />} />
+        <Route path="little" element={<LittleLayout />}>
+          <Route index element={<LittleHome />} />
+          <Route path="letters" element={<LetterIntro />} />
+          <Route path="find" element={<FindLetter />} />
+          <Route path="numbers" element={<NumbersGame />} />
+          <Route path="stickers" element={<StickerAlbum />} />
+        </Route>
       </Route>
       <Route element={<Guard need="PARENT"><ParentLayout /></Guard>}>
         <Route index element={<ChildrenPage />} />

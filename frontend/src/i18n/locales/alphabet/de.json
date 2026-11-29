@@ -1,0 +1,431 @@
+{
+ "lang": "de",
+ "letters": [
+  {
+   "upper": "A",
+   "lower": "a",
+   "words": [
+    {
+     "word": "Apfel",
+     "emoji": "🍎"
+    },
+    {
+     "word": "Affe",
+     "emoji": "🐒"
+    }
+   ]
+  },
+  {
+   "upper": "B",
+   "lower": "b",
+   "words": [
+    {
+     "word": "Ball",
+     "emoji": "⚽"
+    },
+    {
+     "word": "Bär",
+     "emoji": "🐻"
+    }
+   ]
+  },
+  {
+   "upper": "C",
+   "lower": "c",
+   "words": [
+    {
+     "word": "Clown",
+     "emoji": "🤡"
+    }
+   ]
+  },
+  {
+   "upper": "D",
+   "lower": "d",
+   "words": [
+    {
+     "word": "Delfin",
+     "emoji": "🐬"
+    },
+    {
+     "word": "Dino",
+     "emoji": "🦕"
+    }
+   ]
+  },
+  {
+   "upper": "E",
+   "lower": "e",
+   "words": [
+    {
+     "word": "Ei",
+     "emoji": "🥚"
+    },
+    {
+     "word": "Elefant",
+     "emoji": "🐘"
+    }
+   ]
+  },
+  {
+   "upper": "F",
+   "lower": "f",
+   "words": [
+    {
+     "word": "Fisch",
+     "emoji": "🐟"
+    },
+    {
+     "word": "Frosch",
+     "emoji": "🐸"
+    }
+   ]
+  },
+  {
+   "upper": "G",
+   "lower": "g",
+   "words": [
+    {
+     "word": "Giraffe",
+     "emoji": "🦒"
+    },
+    {
+     "word": "Gans",
+     "emoji": "🪿"
+    }
+   ]
+  },
+  {
+   "upper": "H",
+   "lower": "h",
+   "words": [
+    {
+     "word": "Hund",
+     "emoji": "🐶"
+    },
+    {
+     "word": "Hut",
+     "emoji": "👒"
+    }
+   ]
+  },
+  {
+   "upper": "I",
+   "lower": "i",
+   "words": [
+    {
+     "word": "Igel",
+     "emoji": "🦔"
+    },
+    {
+     "word": "Iglu",
+     "emoji": "🧊"
+    }
+   ]
+  },
+  {
+   "upper": "J",
+   "lower": "j",
+   "words": [
+    {
+     "word": "Jacke",
+     "emoji": "🧥"
+    },
+    {
+     "word": "Joghurt",
+     "emoji": "🥛"
+    }
+   ]
+  },
+  {
+   "upper": "K",
+   "lower": "k",
+   "words": [
+    {
+     "word": "Katze",
+     "emoji": "🐱"
+    },
+    {
+     "word": "Kuh",
+     "emoji": "🐄"
+    }
+   ]
+  },
+  {
+   "upper": "L",
+   "lower": "l",
+   "words": [
+    {
+     "word": "Löwe",
+     "emoji": "🦁"
+    },
+    {
+     "word": "Löffel",
+     "emoji": "🥄"
+    }
+   ]
+  },
+  {
+   "upper": "M",
+   "lower": "m",
+   "words": [
+    {
+     "word": "Maus",
+     "emoji": "🐭"
+    },
+    {
+     "word": "Mond",
+     "emoji": "🌙"
+    }
+   ]
+  },
+  {
+   "upper": "N",
+   "lower": "n",
+   "words": [
+    {
+     "word": "Nase",
+     "emoji": "👃"
+    },
+    {
+     "word": "Nest",
+     "emoji": "🪹"
+    }
+   ]
+  },
+  {
+   "upper": "O",
+   "lower": "o",
+   "words": [
+    {
+     "word": "Ohr",
+     "emoji": "👂"
+    },
+    {
+     "word": "Oma",
+     "emoji": "👵"
+    }
+   ]
+  },
+  {
+   "upper": "P",
+   "lower": "p",
+   "words": [
+    {
+     "word": "Pinguin",
+     "emoji": "🐧"
+    },
+    {
+     "word": "Pilz",
+     "emoji": "🍄"
+    }
+   ]
+  },
+  {
+   "upper": "Q",
+   "lower": "q",
+   "words": [
+    {
+     "word": "Qualle",
+     "emoji": "🪼"
+    }
+   ]
+  },
+  {
+   "upper": "R",
+   "lower": "r",
+   "words": [
+    {
+     "word": "Rose",
+     "emoji": "🌹"
+    },
+    {
+     "word": "Rakete",
+     "emoji": "🚀"
+    }
+   ]
+  },
+  {
+   "upper": "S",
+   "lower": "s",
+   "words": [
+    {
+     "word": "Sonne",
+     "emoji": "☀️"
+    },
+    {
+     "word": "Schaf",
+     "emoji": "🐑"
+    }
+   ]
+  },
+  {
+   "upper": "T",
+   "lower": "t",
+   "words": [
+    {
+     "word": "Tomate",
+     "emoji": "🍅"
+    },
+    {
+     "word": "Tiger",
+     "emoji": "🐯"
+    }
+   ]
+  },
+  {
+   "upper": "U",
+   "lower": "u",
+   "words": [
+    {
+     "word": "Uhr",
+     "emoji": "⌚"
+    },
+    {
+     "word": "Ufo",
+     "emoji": "🛸"
+    }
+   ]
+  },
+  {
+   "upper": "V",
+   "lower": "v",
+   "words": [
+    {
+     "word": "Vogel",
+     "emoji": "🐦"
+    }
+   ]
+  },
+  {
+   "upper": "W",
+   "lower": "w",
+   "words": [
+    {
+     "word": "Wal",
+     "emoji": "🐳"
+    },
+    {
+     "word": "Wolke",
+     "emoji": "☁️"
+    }
+   ]
+  },
+  {
+   "upper": "X",
+   "lower": "x",
+   "words": [
+    {
+     "word": "Taxi",
+     "emoji": "🚕"
+    },
+    {
+     "word": "Hexe",
+     "emoji": "🧙"
+    }
+   ],
+   "initial": false
+  },
+  {
+   "upper": "Y",
+   "lower": "y",
+   "words": [
+    {
+     "word": "Yak",
+     "emoji": "🐃"
+    }
+   ]
+  },
+  {
+   "upper": "Z",
+   "lower": "z",
+   "words": [
+    {
+     "word": "Zebra",
+     "emoji": "🦓"
+    },
+    {
+     "word": "Zug",
+     "emoji": "🚆"
+    }
+   ]
+  },
+  {
+   "upper": "Ä",
+   "lower": "ä",
+   "words": [
+    {
+     "word": "Äpfel",
+     "emoji": "🍎"
+    }
+   ]
+  },
+  {
+   "upper": "Ö",
+   "lower": "ö",
+   "words": [
+    {
+     "word": "Öl",
+     "emoji": "🛢️"
+    }
+   ]
+  },
+  {
+   "upper": "Ü",
+   "lower": "ü",
+   "words": [
+    {
+     "word": "Überraschung",
+     "emoji": "🎁"
+    }
+   ]
+  },
+  {
+   "upper": "ẞ",
+   "lower": "ß",
+   "words": [
+    {
+     "word": "Fuß",
+     "emoji": "🦶"
+    }
+   ],
+   "initial": false
+  }
+ ],
+ "lookalikes": [
+  [
+   "b",
+   "d"
+  ],
+  [
+   "o",
+   "q",
+   "ö"
+  ],
+  [
+   "a",
+   "ä"
+  ],
+  [
+   "u",
+   "ü",
+   "v"
+  ],
+  [
+   "e",
+   "f"
+  ],
+  [
+   "m",
+   "n"
+  ],
+  [
+   "p",
+   "r"
+  ],
+  [
+   "i",
+   "j"
+  ]
+ ]
+}

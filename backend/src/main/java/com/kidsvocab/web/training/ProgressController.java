@@ -1,5 +1,6 @@
 package com.kidsvocab.web.training;
 
+import com.kidsvocab.app.toddler.ToddlerService;
 import com.kidsvocab.app.training.ProgressService;
 import com.kidsvocab.app.training.ProgressService.Home;
 import com.kidsvocab.app.training.ProgressService.MonthProgress;
@@ -31,14 +32,18 @@ import java.util.List;
 public class ProgressController {
 
     private final ProgressService progress;
+    private final ToddlerService toddler;
 
-    public ProgressController(ProgressService progress) {
+    public ProgressController(ProgressService progress, ToddlerService toddler) {
+        this.toddler = toddler;
         this.progress = progress;
     }
 
     // --- DTOs ------------------------------------------------------------------------------------
 
-    public record ChildInfo(long id, String name, Gender gender, String nativeLang, String targetLang) {
+    /** @param toddler the child opens the toddler area (ages 2-4) instead of weeks and games */
+    public record ChildInfo(long id, String name, Gender gender, String nativeLang, String targetLang,
+                            boolean toddler) {
     }
 
     public record WeekInfo(long id, WeekStatus status, LocalDate startDate, LocalDate endDate, Integer weekIndex,
@@ -51,9 +56,9 @@ public class ProgressController {
 
     public record HomeResponse(ChildInfo child, WeekInfo week, MonthInfo month) {
 
-        static HomeResponse of(Home h) {
+        static HomeResponse of(Home h, boolean toddler) {
             ChildInfo child = new ChildInfo(h.child().getId(), h.child().getName(), h.child().getGender(),
-                    h.child().getNativeLang(), h.child().getTargetLang());
+                    h.child().getNativeLang(), h.child().getTargetLang(), toddler);
             StudyWeek w = h.week();
             WeekInfo week = w == null ? null : new WeekInfo(w.getId(), w.getStatus(), w.getStartDate(), w.getEndDate(),
                     w.getWeekIndex(), w.getWordCount(), h.weekPoints(), h.weekMaxPoints(), h.firstPassOpen());
@@ -120,14 +125,14 @@ public class ProgressController {
     @GetMapping("/me/home")
     @PreAuthorize("hasAuthority('MODE_CHILD')")
     public HomeResponse myHome(CurrentUser user) {
-        return HomeResponse.of(progress.home(user, null));
+        return home(progress.home(user, null));
     }
 
     /** The same view for the parent. */
     @GetMapping("/children/{childId}/home")
     @PreAuthorize("hasAuthority('MODE_PARENT')")
     public HomeResponse childHome(CurrentUser user, @PathVariable long childId) {
-        return HomeResponse.of(progress.home(user, childId));
+        return home(progress.home(user, childId));
     }
 
     @GetMapping("/children/{childId}/months")
@@ -162,5 +167,9 @@ public class ProgressController {
                 .map(s -> new WordStatResponse(s.word().getId(), s.word().getPromptText(), s.word().getPrimaryAnswer(),
                         s.wrongRounds(), s.solvedRound(), s.hintUsed(), s.problematic(), s.points(), s.outcome()))
                 .toList();
+    }
+
+    private HomeResponse home(Home h) {
+        return HomeResponse.of(h, toddler.isToddler(h.child()));
     }
 }

@@ -1,5 +1,13 @@
 import { acceptTokens, clearSession, request, type Session } from './http';
 import type {
+  Little,
+  NewSticker,
+  ToddlerGame,
+  ToddlerItemKind,
+  ToddlerItemStatus,
+  ToddlerReport,
+  ToddlerResult,
+  ToddlerSettings,
   AnswerResponse,
   AppInfo,
   Child,
@@ -98,6 +106,9 @@ export const addWord = (weekId: number, source: string, target: string, extraAns
 /** Sets the word's picture; an empty value removes it. */
 export const setWordEmoji = (weekId: number, wordId: number, emoji: string) =>
   put<Week>(`/weeks/${weekId}/words/${wordId}/emoji`, { emoji: emoji || null });
+/** Asks the AI for another picture of the word (any picture if it has none). */
+export const suggestWordEmoji = (weekId: number, wordId: number) =>
+  post<Week>(`/weeks/${weekId}/words/${wordId}/emoji/suggest`, {});
 export const removeWord = (weekId: number, wordId: number) =>
   request<Week>('DELETE', `/weeks/${weekId}/words/${wordId}`);
 export const replaceWord = (weekId: number, wordId: number, topic?: string) =>
@@ -152,3 +163,18 @@ export const removeTaskWord = (taskId: number, wordId: number) =>
 export const fillGameTask = (taskId: number, topic?: string, count?: number) =>
   post<GameTask>(`/game-tasks/${taskId}/suggest`, { topic: topic || null, count: count ?? null });
 export const giveGameTask = (taskId: number) => post<GameTask>(`/game-tasks/${taskId}/give`);
+
+// --- toddler area ----------------------------------------------------------------------------------
+
+export const myLittle = () => get<Little>('/me/little');
+/** Reports seconds the toddler screen was open; returns the seconds left today (null: no limit). */
+export const addLittleTime = (seconds: number) => post<{ secondsLeft: number | null }>('/me/little/time', { seconds });
+export const recordLittleItem = (kind: ToddlerItemKind, item: string, result: ToddlerResult) =>
+  post<{ status: ToddlerItemStatus }>('/me/little/items', { kind, item, result });
+export const finishLittleRound = (game: ToddlerGame) => post<NewSticker>('/me/little/rounds', { game });
+/** The parent adds 10 minutes from the child's screen; checked with the PIN, the device stays in child mode. */
+export const extendLittleTime = (pin: string) => post<{ secondsLeft: number | null }>('/me/little/extend', { pin });
+export const extendToddlerTime = (childId: number) => post<ToddlerReport>(`/children/${childId}/little/extend`);
+export const toddlerReport = (childId: number) => get<ToddlerReport>(`/children/${childId}/little`);
+export const saveToddlerSettings = (childId: number, settings: ToddlerSettings) =>
+  put<ToddlerReport>(`/children/${childId}/little`, settings);

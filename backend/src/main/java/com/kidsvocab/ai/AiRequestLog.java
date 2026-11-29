@@ -2,6 +2,8 @@ package com.kidsvocab.ai;
 
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Repository;
+import org.springframework.transaction.annotation.Propagation;
+import org.springframework.transaction.annotation.Transactional;
 
 /** One row per provider call, for monitoring quality and quota (no prompts or personal data). */
 @Repository
@@ -17,6 +19,8 @@ public class AiRequestLog {
         this.jdbc = jdbc;
     }
 
+    /** Runs in its own transaction, so the row stays even when the caller's work is rolled back. */
+    @Transactional(propagation = Propagation.REQUIRES_NEW)
     public void record(String provider, Status status, Integer wordsIn, Integer wordsValid, long latencyMs,
                        String error) {
         String trimmed = error == null || error.length() <= MAX_ERROR_LENGTH ? error : error.substring(0, MAX_ERROR_LENGTH);

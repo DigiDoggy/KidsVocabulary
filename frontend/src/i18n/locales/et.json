@@ -26,6 +26,8 @@
     "PIN_LOCKED": "Liiga palju valesid PIN-koode. Lapsevanema režiim on 5 minutiks lukus.",
     "FORBIDDEN": "Selles režiimis pole see lubatud.",
     "SESSION_CLOSED": "See harjutus on juba suletud.",
+    "NO_PICTURE": "Sobivat pilti ei leitud. Võid selle ise sisestada.",
+    "AI_UNAVAILABLE": "Tehisaru pole praegu saadaval. Proovi hiljem või sisesta pilt ise.",
     "offline": "Internetiühendus puudub. Rakendus jätkab, kui ühendus taastub."
   },
   "languages": {
@@ -230,11 +232,13 @@
       "outcome": "Tulemus"
     },
     "addEmoji": "Pilt (valikuline)",
-    "emojiHint": "Üks emotikon, nt emotikonide klaviatuurilt",
+    "emojiHint": "Üks emotikon, nt emotikonide klaviatuurilt. Tühjaks jättes valib tehisaru selle võimalusel ise.",
     "emojiInvalid": "Sisesta üks emotikon",
     "changeEmoji": "Muuda sõna „{word}“ pilti",
     "emojiFor": "Sõna „{word}“ pilt",
     "removeEmoji": "Pildita",
+    "suggestEmoji": "Küsi tehisarult",
+    "suggestEmojiAgain": "Tehisarult teine",
     "fillNoneAiDown": "Sõnu ei lisatud: sõnade soovitamise teenus pole praegu saadaval ja sisseehitatud sõnastikus pole selle teema sõnu. Proovige mõne minuti pärast uuesti või valige teema loendist.",
     "fillShortAiDown": "Lisati {added} sõna {requested}-st: sõnade soovitamise teenus pole praegu saadaval, seega kasutati ainult sisseehitatud sõnastikku. Proovige mõne minuti pärast uuesti.",
     "fillNone": "Selle teema kohta uusi sõnu ei leitud. Valige teine teema või lisage sõnad käsitsi.",
@@ -444,5 +448,67 @@
   "a11y": {
     "skip": "Mine sisu juurde",
     "mainNav": "Peamenüü"
+  },
+  "little": {
+    "hello": "Tere, {name}!",
+    "gamesLabel": "Mängud",
+    "games": {
+      "LETTER_INTRO": "Tähed",
+      "FIND_LETTER": "Leia täht",
+      "NUMBERS": "Numbrid"
+    },
+    "album": "Kleepsud",
+    "albumEmpty": "Siia tulevad sinu kleepsud",
+    "albumPage": "Lehekülg {page}",
+    "whereIs": "Kus on",
+    "whereIsAfter": "täht",
+    "findAmount": "Leia sama palju",
+    "howMany": "Mitu?",
+    "listen": "Kuula veel kord",
+    "letterLabel": "Täht {letter}",
+    "groupLabel_one": "{count} asi",
+    "groupLabel_other": "{count} asja",
+    "prev": "Tagasi",
+    "next": "Edasi",
+    "home": "Koju",
+    "again": "Veel kord",
+    "wellDone": "Tubli!",
+    "newSticker": "Uus kleeps albumisse!",
+    "pageComplete": "Terve lehekülg on täis!",
+    "timeUp": "Tänaseks on kõik!",
+    "timeUpNote": "Nüüd on puhkuse aeg. Mängime homme jälle. Kutsu täiskasvanu.",
+    "extend": "Lisa 10 minutit",
+    "extendTitle": "Lapsevanema PIN, et lisada 10 minutit",
+    "extendConfirm": "Lisa"
+  },
+  "toddler": {
+    "title": "Väikelaps (2–4 aastat)",
+    "hint": "Tähe- ja numbrimängud väikestele. Need avanevad nädalate asemel, kuni laps on alla 5 aasta vana, või alati, kui nii valite.",
+    "nowToddler": "Lapsel avaneb praegu väikelapse osa",
+    "nowSchool": "Lapsel avaneb praegu tavaline osa",
+    "area": "Osa",
+    "areas": {
+      "AUTO": "Vanuse järgi (alla 5 = väikelaps)",
+      "TODDLER": "Alati väikelaps",
+      "SCHOOL": "Alati tavaline"
+    },
+    "lettersLang": "Tähti õpitakse keeles",
+    "noSound": "Keelel {language} pole selles seadmes heli: brauseril pole selle keele häält ja helifailid puuduvad. Mängud töötavad, kuid hääleta.",
+    "dailyMinutes": "Minuteid päevas (0 = piiranguta)",
+    "games": "Mängud",
+    "saved": "Salvestatud",
+    "playedToday": "Täna: {minutes} min",
+    "stickers_one": "{count} kleeps",
+    "stickers_other": "{count} kleepsu",
+    "letters": "Tähed",
+    "digits": "Numbrid",
+    "status": {
+      "NOT_MET": "pole veel kohanud",
+      "SEEN": "nähtud",
+      "KNOWN": "teab"
+    },
+    "leftToday": "Täna jäänud: {minutes} min",
+    "extraToday": "lisatud: {minutes} min",
+    "extend": "+10 minutit"
   }
 }

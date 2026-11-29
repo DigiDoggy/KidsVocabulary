@@ -85,6 +85,21 @@ public class AuthService {
     /** Returns to parent mode; requires the PIN and locks after too many wrong attempts. */
     @Transactional(noRollbackFor = AppException.class)
     public IssuedTokens switchToParent(CurrentUser user, String pin, String currentRefreshToken) {
+        ParentAccount account = checkedPin(user, pin);
+        tokens.revoke(currentRefreshToken);
+        return tokens.issue(account.getId(), AuthMode.PARENT, null);
+    }
+
+    /**
+     * Checks the parent PIN from child mode without leaving it (for a parent's decision made on the child's
+     * screen); wrong PINs count towards the same lock.
+     */
+    @Transactional(noRollbackFor = AppException.class)
+    public void checkPin(CurrentUser user, String pin) {
+        checkedPin(user, pin);
+    }
+
+    private ParentAccount checkedPin(CurrentUser user, String pin) {
         ParentAccount account = account(user);
         Instant now = clock.instant();
         if (account.isPinLocked(now)) {
@@ -95,8 +110,7 @@ public class AuthService {
             throw new AppException(Code.INVALID_PIN, "Wrong PIN");
         }
         account.resetPinAttempts();
-        tokens.revoke(currentRefreshToken);
-        return tokens.issue(account.getId(), AuthMode.PARENT, null);
+        return account;
     }
 
     @Transactional

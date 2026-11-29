@@ -126,7 +126,15 @@ export interface HomeMonth {
 }
 
 export interface Home {
-  child: { id: number; name: string; gender: Gender | null; nativeLang: string; targetLang: string };
+  child: {
+    id: number;
+    name: string;
+    gender: Gender | null;
+    nativeLang: string;
+    targetLang: string;
+    /** opens the toddler area (ages 2–4) instead of weeks and games */
+    toddler: boolean;
+  };
   week: HomeWeek | null;
   month: HomeMonth | null;
 }
@@ -330,4 +338,55 @@ export interface Garden {
   plantCount: number;
   /** one bed per study month, oldest first; month is null when unknown */
   beds: { month: number | null; plants: GardenPlant[] }[];
+}
+
+// --- toddler area ------------------------------------------------------------------------------------
+
+export type ToddlerGame = 'LETTER_INTRO' | 'FIND_LETTER' | 'NUMBERS';
+export type ToddlerArea = 'AUTO' | 'TODDLER' | 'SCHOOL';
+export type ToddlerItemKind = 'LETTER' | 'DIGIT';
+export type ToddlerItemStatus = 'NOT_MET' | 'SEEN' | 'KNOWN';
+export type ToddlerResult = 'SEEN' | 'RIGHT' | 'WRONG';
+
+export interface ToddlerItem {
+  kind: ToddlerItemKind;
+  item: string;
+  status: ToddlerItemStatus;
+}
+
+export interface Little {
+  toddler: boolean;
+  nativeLang: string;
+  lettersLang: string;
+  games: ToddlerGame[];
+  /** seconds of play left today; null without a limit */
+  secondsLeft: number | null;
+  stickers: string[];
+  items: ToddlerItem[];
+}
+
+export interface NewSticker {
+  emoji: string;
+  count: number;
+  pageComplete: boolean;
+}
+
+export interface ToddlerSettings {
+  area: ToddlerArea;
+  /** null = the native language */
+  lettersLang: string | null;
+  dailyMinutes: number;
+  games: ToddlerGame[];
+}
+
+export interface ToddlerReport extends ToddlerSettings {
+  toddler: boolean;
+  lettersLang: string;
+  secondsPlayedToday: number;
+  /** time the parent added to today's limit */
+  extraSecondsToday: number;
+  /** null without a limit */
+  secondsLeftToday: number | null;
+  stickerCount: number;
+  items: ToddlerItem[];
 }

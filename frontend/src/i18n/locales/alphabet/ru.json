@@ -1,0 +1,491 @@
+{
+ "lang": "ru",
+ "letters": [
+  {
+   "upper": "А",
+   "lower": "а",
+   "words": [
+    {
+     "word": "арбуз",
+     "emoji": "🍉"
+    },
+    {
+     "word": "автобус",
+     "emoji": "🚌"
+    }
+   ]
+  },
+  {
+   "upper": "Б",
+   "lower": "б",
+   "words": [
+    {
+     "word": "банан",
+     "emoji": "🍌"
+    },
+    {
+     "word": "белка",
+     "emoji": "🐿️"
+    }
+   ]
+  },
+  {
+   "upper": "В",
+   "lower": "в",
+   "words": [
+    {
+     "word": "волк",
+     "emoji": "🐺"
+    },
+    {
+     "word": "виноград",
+     "emoji": "🍇"
+    }
+   ]
+  },
+  {
+   "upper": "Г",
+   "lower": "г",
+   "words": [
+    {
+     "word": "гриб",
+     "emoji": "🍄"
+    },
+    {
+     "word": "гусь",
+     "emoji": "🪿"
+    }
+   ]
+  },
+  {
+   "upper": "Д",
+   "lower": "д",
+   "words": [
+    {
+     "word": "дом",
+     "emoji": "🏠"
+    },
+    {
+     "word": "дерево",
+     "emoji": "🌳"
+    }
+   ]
+  },
+  {
+   "upper": "Е",
+   "lower": "е",
+   "words": [
+    {
+     "word": "ель",
+     "emoji": "🌲"
+    },
+    {
+     "word": "енот",
+     "emoji": "🦝"
+    }
+   ]
+  },
+  {
+   "upper": "Ё",
+   "lower": "ё",
+   "words": [
+    {
+     "word": "ёж",
+     "emoji": "🦔"
+    },
+    {
+     "word": "ёлка",
+     "emoji": "🎄"
+    }
+   ]
+  },
+  {
+   "upper": "Ж",
+   "lower": "ж",
+   "words": [
+    {
+     "word": "жук",
+     "emoji": "🪲"
+    },
+    {
+     "word": "жираф",
+     "emoji": "🦒"
+    }
+   ]
+  },
+  {
+   "upper": "З",
+   "lower": "з",
+   "words": [
+    {
+     "word": "зебра",
+     "emoji": "🦓"
+    },
+    {
+     "word": "заяц",
+     "emoji": "🐇"
+    }
+   ]
+  },
+  {
+   "upper": "И",
+   "lower": "и",
+   "words": [
+    {
+     "word": "индюк",
+     "emoji": "🦃"
+    },
+    {
+     "word": "иголка",
+     "emoji": "🪡"
+    }
+   ]
+  },
+  {
+   "upper": "Й",
+   "lower": "й",
+   "words": [
+    {
+     "word": "йогурт",
+     "emoji": "🥛"
+    }
+   ]
+  },
+  {
+   "upper": "К",
+   "lower": "к",
+   "words": [
+    {
+     "word": "кот",
+     "emoji": "🐱"
+    },
+    {
+     "word": "корова",
+     "emoji": "🐄"
+    }
+   ]
+  },
+  {
+   "upper": "Л",
+   "lower": "л",
+   "words": [
+    {
+     "word": "лиса",
+     "emoji": "🦊"
+    },
+    {
+     "word": "лев",
+     "emoji": "🦁"
+    }
+   ]
+  },
+  {
+   "upper": "М",
+   "lower": "м",
+   "words": [
+    {
+     "word": "мяч",
+     "emoji": "⚽"
+    },
+    {
+     "word": "мышь",
+     "emoji": "🐭"
+    }
+   ]
+  },
+  {
+   "upper": "Н",
+   "lower": "н",
+   "words": [
+    {
+     "word": "нос",
+     "emoji": "👃"
+    },
+    {
+     "word": "ножницы",
+     "emoji": "✂️"
+    }
+   ]
+  },
+  {
+   "upper": "О",
+   "lower": "о",
+   "words": [
+    {
+     "word": "осьминог",
+     "emoji": "🐙"
+    },
+    {
+     "word": "облако",
+     "emoji": "☁️"
+    }
+   ]
+  },
+  {
+   "upper": "П",
+   "lower": "п",
+   "words": [
+    {
+     "word": "пингвин",
+     "emoji": "🐧"
+    },
+    {
+     "word": "пирог",
+     "emoji": "🥧"
+    }
+   ]
+  },
+  {
+   "upper": "Р",
+   "lower": "р",
+   "words": [
+    {
+     "word": "рыба",
+     "emoji": "🐟"
+    },
+    {
+     "word": "ракета",
+     "emoji": "🚀"
+    }
+   ]
+  },
+  {
+   "upper": "С",
+   "lower": "с",
+   "words": [
+    {
+     "word": "солнце",
+     "emoji": "☀️"
+    },
+    {
+     "word": "слон",
+     "emoji": "🐘"
+    }
+   ]
+  },
+  {
+   "upper": "Т",
+   "lower": "т",
+   "words": [
+    {
+     "word": "торт",
+     "emoji": "🎂"
+    },
+    {
+     "word": "тигр",
+     "emoji": "🐯"
+    }
+   ]
+  },
+  {
+   "upper": "У",
+   "lower": "у",
+   "words": [
+    {
+     "word": "утка",
+     "emoji": "🦆"
+    },
+    {
+     "word": "улитка",
+     "emoji": "🐌"
+    }
+   ]
+  },
+  {
+   "upper": "Ф",
+   "lower": "ф",
+   "words": [
+    {
+     "word": "флаг",
+     "emoji": "🚩"
+    },
+    {
+     "word": "фламинго",
+     "emoji": "🦩"
+    }
+   ]
+  },
+  {
+   "upper": "Х",
+   "lower": "х",
+   "words": [
+    {
+     "word": "хлеб",
+     "emoji": "🍞"
+    },
+    {
+     "word": "хомяк",
+     "emoji": "🐹"
+    }
+   ]
+  },
+  {
+   "upper": "Ц",
+   "lower": "ц",
+   "words": [
+    {
+     "word": "цветок",
+     "emoji": "🌸"
+    },
+    {
+     "word": "цыплёнок",
+     "emoji": "🐥"
+    }
+   ]
+  },
+  {
+   "upper": "Ч",
+   "lower": "ч",
+   "words": [
+    {
+     "word": "часы",
+     "emoji": "⌚"
+    },
+    {
+     "word": "черепаха",
+     "emoji": "🐢"
+    }
+   ]
+  },
+  {
+   "upper": "Ш",
+   "lower": "ш",
+   "words": [
+    {
+     "word": "шар",
+     "emoji": "🎈"
+    },
+    {
+     "word": "шапка",
+     "emoji": "🧢"
+    }
+   ]
+  },
+  {
+   "upper": "Щ",
+   "lower": "щ",
+   "words": [
+    {
+     "word": "щенок",
+     "emoji": "🐶"
+    },
+    {
+     "word": "щука",
+     "emoji": "🐟"
+    }
+   ]
+  },
+  {
+   "upper": "Ъ",
+   "lower": "ъ",
+   "words": [
+    {
+     "word": "объятие",
+     "emoji": "🤗"
+    }
+   ],
+   "sound": false,
+   "initial": false
+  },
+  {
+   "upper": "Ы",
+   "lower": "ы",
+   "words": [
+    {
+     "word": "сыр",
+     "emoji": "🧀"
+    },
+    {
+     "word": "мыло",
+     "emoji": "🧼"
+    }
+   ],
+   "initial": false
+  },
+  {
+   "upper": "Ь",
+   "lower": "ь",
+   "words": [
+    {
+     "word": "конь",
+     "emoji": "🐴"
+    }
+   ],
+   "sound": false,
+   "initial": false
+  },
+  {
+   "upper": "Э",
+   "lower": "э",
+   "words": [
+    {
+     "word": "эскимо",
+     "emoji": "🍦"
+    },
+    {
+     "word": "экскаватор",
+     "emoji": "🚜"
+    }
+   ]
+  },
+  {
+   "upper": "Ю",
+   "lower": "ю",
+   "words": [
+    {
+     "word": "юбка",
+     "emoji": "👗"
+    },
+    {
+     "word": "юла",
+     "emoji": "🪀"
+    }
+   ]
+  },
+  {
+   "upper": "Я",
+   "lower": "я",
+   "words": [
+    {
+     "word": "яблоко",
+     "emoji": "🍎"
+    },
+    {
+     "word": "яйцо",
+     "emoji": "🥚"
+    }
+   ]
+  }
+ ],
+ "lookalikes": [
+  [
+   "ш",
+   "щ"
+  ],
+  [
+   "е",
+   "ё"
+  ],
+  [
+   "и",
+   "й"
+  ],
+  [
+   "ь",
+   "ъ",
+   "ы"
+  ],
+  [
+   "з",
+   "э"
+  ],
+  [
+   "р",
+   "я"
+  ],
+  [
+   "п",
+   "н"
+  ]
+ ]
+}

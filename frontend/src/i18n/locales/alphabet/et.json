@@ -1,0 +1,378 @@
+{
+ "lang": "et",
+ "letters": [
+  {
+   "upper": "A",
+   "lower": "a",
+   "words": [
+    {
+     "word": "ahv",
+     "emoji": "🐒"
+    },
+    {
+     "word": "auto",
+     "emoji": "🚗"
+    }
+   ]
+  },
+  {
+   "upper": "B",
+   "lower": "b",
+   "words": [
+    {
+     "word": "banaan",
+     "emoji": "🍌"
+    },
+    {
+     "word": "buss",
+     "emoji": "🚌"
+    }
+   ]
+  },
+  {
+   "upper": "D",
+   "lower": "d",
+   "words": [
+    {
+     "word": "delfiin",
+     "emoji": "🐬"
+    }
+   ]
+  },
+  {
+   "upper": "E",
+   "lower": "e",
+   "words": [
+    {
+     "word": "elevant",
+     "emoji": "🐘"
+    },
+    {
+     "word": "ema",
+     "emoji": "👩"
+    }
+   ]
+  },
+  {
+   "upper": "F",
+   "lower": "f",
+   "words": [
+    {
+     "word": "flamingo",
+     "emoji": "🦩"
+    }
+   ]
+  },
+  {
+   "upper": "G",
+   "lower": "g",
+   "words": [
+    {
+     "word": "giraff",
+     "emoji": "🦒"
+    }
+   ]
+  },
+  {
+   "upper": "H",
+   "lower": "h",
+   "words": [
+    {
+     "word": "hiir",
+     "emoji": "🐭"
+    },
+    {
+     "word": "hunt",
+     "emoji": "🐺"
+    }
+   ]
+  },
+  {
+   "upper": "I",
+   "lower": "i",
+   "words": [
+    {
+     "word": "ilves",
+     "emoji": "🐈"
+    },
+    {
+     "word": "iglu",
+     "emoji": "🧊"
+    }
+   ]
+  },
+  {
+   "upper": "J",
+   "lower": "j",
+   "words": [
+    {
+     "word": "jänes",
+     "emoji": "🐰"
+    },
+    {
+     "word": "jäätis",
+     "emoji": "🍦"
+    }
+   ]
+  },
+  {
+   "upper": "K",
+   "lower": "k",
+   "words": [
+    {
+     "word": "kass",
+     "emoji": "🐱"
+    },
+    {
+     "word": "koer",
+     "emoji": "🐶"
+    }
+   ]
+  },
+  {
+   "upper": "L",
+   "lower": "l",
+   "words": [
+    {
+     "word": "lill",
+     "emoji": "🌸"
+    },
+    {
+     "word": "lammas",
+     "emoji": "🐑"
+    }
+   ]
+  },
+  {
+   "upper": "M",
+   "lower": "m",
+   "words": [
+    {
+     "word": "maja",
+     "emoji": "🏠"
+    },
+    {
+     "word": "mesilane",
+     "emoji": "🐝"
+    }
+   ]
+  },
+  {
+   "upper": "N",
+   "lower": "n",
+   "words": [
+    {
+     "word": "nina",
+     "emoji": "👃"
+    },
+    {
+     "word": "nukk",
+     "emoji": "🪆"
+    }
+   ]
+  },
+  {
+   "upper": "O",
+   "lower": "o",
+   "words": [
+    {
+     "word": "orav",
+     "emoji": "🐿️"
+    },
+    {
+     "word": "onu",
+     "emoji": "👨"
+    }
+   ]
+  },
+  {
+   "upper": "P",
+   "lower": "p",
+   "words": [
+    {
+     "word": "pall",
+     "emoji": "⚽"
+    },
+    {
+     "word": "päike",
+     "emoji": "☀️"
+    }
+   ]
+  },
+  {
+   "upper": "R",
+   "lower": "r",
+   "words": [
+    {
+     "word": "rebane",
+     "emoji": "🦊"
+    },
+    {
+     "word": "rong",
+     "emoji": "🚂"
+    }
+   ]
+  },
+  {
+   "upper": "S",
+   "lower": "s",
+   "words": [
+    {
+     "word": "sokk",
+     "emoji": "🧦"
+    },
+    {
+     "word": "siil",
+     "emoji": "🦔"
+    }
+   ]
+  },
+  {
+   "upper": "Š",
+   "lower": "š",
+   "words": [
+    {
+     "word": "šokolaad",
+     "emoji": "🍫"
+    }
+   ]
+  },
+  {
+   "upper": "Z",
+   "lower": "z",
+   "words": [
+    {
+     "word": "zebra",
+     "emoji": "🦓"
+    }
+   ]
+  },
+  {
+   "upper": "Ž",
+   "lower": "ž",
+   "words": [
+    {
+     "word": "žonglöör",
+     "emoji": "🤹"
+    }
+   ]
+  },
+  {
+   "upper": "T",
+   "lower": "t",
+   "words": [
+    {
+     "word": "tool",
+     "emoji": "🪑"
+    },
+    {
+     "word": "tigu",
+     "emoji": "🐌"
+    }
+   ]
+  },
+  {
+   "upper": "U",
+   "lower": "u",
+   "words": [
+    {
+     "word": "uss",
+     "emoji": "🐍"
+    },
+    {
+     "word": "uks",
+     "emoji": "🚪"
+    }
+   ]
+  },
+  {
+   "upper": "V",
+   "lower": "v",
+   "words": [
+    {
+     "word": "vihmavari",
+     "emoji": "☂️"
+    },
+    {
+     "word": "vesi",
+     "emoji": "💧"
+    }
+   ]
+  },
+  {
+   "upper": "Õ",
+   "lower": "õ",
+   "words": [
+    {
+     "word": "õun",
+     "emoji": "🍎"
+    },
+    {
+     "word": "õis",
+     "emoji": "🌸"
+    }
+   ]
+  },
+  {
+   "upper": "Ä",
+   "lower": "ä",
+   "words": [
+    {
+     "word": "äike",
+     "emoji": "⛈️"
+    }
+   ]
+  },
+  {
+   "upper": "Ö",
+   "lower": "ö",
+   "words": [
+    {
+     "word": "öökull",
+     "emoji": "🦉"
+    }
+   ]
+  },
+  {
+   "upper": "Ü",
+   "lower": "ü",
+   "words": [
+    {
+     "word": "ükssarv",
+     "emoji": "🦄"
+    }
+   ]
+  }
+ ],
+ "lookalikes": [
+  [
+   "s",
+   "š"
+  ],
+  [
+   "z",
+   "ž"
+  ],
+  [
+   "o",
+   "õ",
+   "ö"
+  ],
+  [
+   "a",
+   "ä"
+  ],
+  [
+   "u",
+   "ü"
+  ],
+  [
+   "b",
+   "d"
+  ],
+  [
+   "p",
+   "r"
+  ]
+ ]
+}

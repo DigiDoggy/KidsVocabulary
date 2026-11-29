@@ -1,0 +1,396 @@
+{
+ "lang": "en",
+ "letters": [
+  {
+   "upper": "A",
+   "lower": "a",
+   "words": [
+    {
+     "word": "apple",
+     "emoji": "🍎"
+    },
+    {
+     "word": "ant",
+     "emoji": "🐜"
+    }
+   ]
+  },
+  {
+   "upper": "B",
+   "lower": "b",
+   "words": [
+    {
+     "word": "ball",
+     "emoji": "⚽"
+    },
+    {
+     "word": "bear",
+     "emoji": "🐻"
+    }
+   ]
+  },
+  {
+   "upper": "C",
+   "lower": "c",
+   "words": [
+    {
+     "word": "cat",
+     "emoji": "🐱"
+    },
+    {
+     "word": "car",
+     "emoji": "🚗"
+    }
+   ]
+  },
+  {
+   "upper": "D",
+   "lower": "d",
+   "words": [
+    {
+     "word": "dog",
+     "emoji": "🐶"
+    },
+    {
+     "word": "duck",
+     "emoji": "🦆"
+    }
+   ]
+  },
+  {
+   "upper": "E",
+   "lower": "e",
+   "words": [
+    {
+     "word": "egg",
+     "emoji": "🥚"
+    },
+    {
+     "word": "elephant",
+     "emoji": "🐘"
+    }
+   ]
+  },
+  {
+   "upper": "F",
+   "lower": "f",
+   "words": [
+    {
+     "word": "fish",
+     "emoji": "🐟"
+    },
+    {
+     "word": "frog",
+     "emoji": "🐸"
+    }
+   ]
+  },
+  {
+   "upper": "G",
+   "lower": "g",
+   "words": [
+    {
+     "word": "goat",
+     "emoji": "🐐"
+    },
+    {
+     "word": "grapes",
+     "emoji": "🍇"
+    }
+   ]
+  },
+  {
+   "upper": "H",
+   "lower": "h",
+   "words": [
+    {
+     "word": "hat",
+     "emoji": "🎩"
+    },
+    {
+     "word": "horse",
+     "emoji": "🐴"
+    }
+   ]
+  },
+  {
+   "upper": "I",
+   "lower": "i",
+   "words": [
+    {
+     "word": "igloo",
+     "emoji": "🧊"
+    },
+    {
+     "word": "insect",
+     "emoji": "🐞"
+    }
+   ]
+  },
+  {
+   "upper": "J",
+   "lower": "j",
+   "words": [
+    {
+     "word": "jellyfish",
+     "emoji": "🪼"
+    },
+    {
+     "word": "juice",
+     "emoji": "🧃"
+    }
+   ]
+  },
+  {
+   "upper": "K",
+   "lower": "k",
+   "words": [
+    {
+     "word": "kite",
+     "emoji": "🪁"
+    },
+    {
+     "word": "key",
+     "emoji": "🔑"
+    }
+   ]
+  },
+  {
+   "upper": "L",
+   "lower": "l",
+   "words": [
+    {
+     "word": "lion",
+     "emoji": "🦁"
+    },
+    {
+     "word": "leaf",
+     "emoji": "🍃"
+    }
+   ]
+  },
+  {
+   "upper": "M",
+   "lower": "m",
+   "words": [
+    {
+     "word": "moon",
+     "emoji": "🌙"
+    },
+    {
+     "word": "mouse",
+     "emoji": "🐭"
+    }
+   ]
+  },
+  {
+   "upper": "N",
+   "lower": "n",
+   "words": [
+    {
+     "word": "nest",
+     "emoji": "🪹"
+    },
+    {
+     "word": "nose",
+     "emoji": "👃"
+    }
+   ]
+  },
+  {
+   "upper": "O",
+   "lower": "o",
+   "words": [
+    {
+     "word": "octopus",
+     "emoji": "🐙"
+    },
+    {
+     "word": "owl",
+     "emoji": "🦉"
+    }
+   ]
+  },
+  {
+   "upper": "P",
+   "lower": "p",
+   "words": [
+    {
+     "word": "pig",
+     "emoji": "🐷"
+    },
+    {
+     "word": "pear",
+     "emoji": "🍐"
+    }
+   ]
+  },
+  {
+   "upper": "Q",
+   "lower": "q",
+   "words": [
+    {
+     "word": "queen",
+     "emoji": "👑"
+    }
+   ]
+  },
+  {
+   "upper": "R",
+   "lower": "r",
+   "words": [
+    {
+     "word": "rabbit",
+     "emoji": "🐰"
+    },
+    {
+     "word": "rainbow",
+     "emoji": "🌈"
+    }
+   ]
+  },
+  {
+   "upper": "S",
+   "lower": "s",
+   "words": [
+    {
+     "word": "sun",
+     "emoji": "☀️"
+    },
+    {
+     "word": "snail",
+     "emoji": "🐌"
+    }
+   ]
+  },
+  {
+   "upper": "T",
+   "lower": "t",
+   "words": [
+    {
+     "word": "tree",
+     "emoji": "🌳"
+    },
+    {
+     "word": "tiger",
+     "emoji": "🐯"
+    }
+   ]
+  },
+  {
+   "upper": "U",
+   "lower": "u",
+   "words": [
+    {
+     "word": "umbrella",
+     "emoji": "☂️"
+    }
+   ]
+  },
+  {
+   "upper": "V",
+   "lower": "v",
+   "words": [
+    {
+     "word": "violin",
+     "emoji": "🎻"
+    },
+    {
+     "word": "van",
+     "emoji": "🚐"
+    }
+   ]
+  },
+  {
+   "upper": "W",
+   "lower": "w",
+   "words": [
+    {
+     "word": "whale",
+     "emoji": "🐳"
+    },
+    {
+     "word": "water",
+     "emoji": "💧"
+    }
+   ]
+  },
+  {
+   "upper": "X",
+   "lower": "x",
+   "words": [
+    {
+     "word": "fox",
+     "emoji": "🦊"
+    },
+    {
+     "word": "box",
+     "emoji": "📦"
+    }
+   ],
+   "initial": false
+  },
+  {
+   "upper": "Y",
+   "lower": "y",
+   "words": [
+    {
+     "word": "yo-yo",
+     "emoji": "🪀"
+    },
+    {
+     "word": "yak",
+     "emoji": "🐃"
+    }
+   ]
+  },
+  {
+   "upper": "Z",
+   "lower": "z",
+   "words": [
+    {
+     "word": "zebra",
+     "emoji": "🦓"
+    },
+    {
+     "word": "zero",
+     "emoji": "0️⃣"
+    }
+   ]
+  }
+ ],
+ "lookalikes": [
+  [
+   "b",
+   "d"
+  ],
+  [
+   "o",
+   "q"
+  ],
+  [
+   "e",
+   "f"
+  ],
+  [
+   "m",
+   "n"
+  ],
+  [
+   "p",
+   "r"
+  ],
+  [
+   "c",
+   "g"
+  ],
+  [
+   "i",
+   "j"
+  ],
+  [
+   "u",
+   "v"
+  ]
+ ]
+}

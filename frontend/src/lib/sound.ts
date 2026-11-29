@@ -111,6 +111,18 @@ export function playWrong() {
 }
 
 /** How long {@link playWrong} lasts, so speech can wait for it. */
+/** A soft two-note "try again" for toddlers: no trombone, nothing that sounds like a failure. */
+export function playTryAgain() {
+  play(
+    [
+      { at: 0, length: 0.16, from: 523 },
+      { at: 0.17, length: 0.22, from: 659 },
+    ],
+    'sine',
+    0.12,
+  );
+}
+
 export const WRONG_SOUND_MS = 1950;
 
 // --- speech -------------------------------------------------------------------------------------------
@@ -153,8 +165,156 @@ export function speak(text: string, lang: string) {
   s.speak(u);
 }
 
+// --- pre-generated clips ------------------------------------------------------------------------------
+//
+// Browsers have no voice for some languages (Estonian on most devices). For those, short clips are
+// generated once (scripts/generate-clips.mjs) and served from /sounds/{lang}/, listed in manifest.json as
+// {"text": "file.m4a"} (texts in lower case). The clips are not kept in git: when they are missing, the
+// browser voice is used, and a language with neither logs one error and stays silent instead of failing.
+
+type Clips = Record<string, string> | null;
+
+const clipManifests = new Map<string, Promise<Clips>>();
+const reported = new Set<string>();
+
+function isClipList(value: unknown): value is Record<string, string> {
+  return typeof value === 'object' && value !== null && !Array.isArray(value);
+}
+
+/** The clip list of a language, or null when it is missing (no file, or the SPA page instead of JSON). */
+function clipsFor(lang: string): Promise<Clips> {
+  let manifest = clipManifests.get(lang);
+  if (!manifest) {
+    manifest =
+      typeof fetch === 'undefined'
+        ? Promise.resolve(null)
+        : fetch(`/sounds/${lang}/manifest.json`)
+            .then((r) => (r.ok ? r.json() : null))
+            .then((json: unknown) => (isClipList(json) ? json : null))
+            .catch(() => null);
+    clipManifests.set(lang, manifest);
+  }
+  return manifest;
+}
+
+/** Logs a missing sound once, so a silent device can be explained without breaking the game. */
+function reportMissing(key: string, message: string) {
+  if (reported.has(key)) return;
+  reported.add(key);
+  console.error(message);
+}
+
+/** Starts loading the clip list of a language, so the first prompt is not delayed. */
+export function preloadClips(lang: string) {
+  void clipsFor(lang);
+}
+
+/** For tests: forget loaded clip lists and reported errors. */
+export function resetClips() {
+  clipManifests.clear();
+  reported.clear();
+}
+
+/**
+ * True when this device cannot speak the language at all: no browser voice and no generated clips.
+ * Null while it is not known yet.
+ */
+export function useSoundMissing(lang: string): boolean | null {
+  const canSpeak = useCanSpeak(lang);
+  const [hasClips, setHasClips] = useState<boolean | null>(null);
+  useEffect(() => {
+    let live = true;
+    setHasClips(null);
+    void clipsFor(lang).then((clips) => live && setHasClips(clips !== null && Object.keys(clips).length > 0));
+    return () => {
+      live = false;
+    };
+  }, [lang]);
+  if (canSpeak) return false;
+  return hasClips === null ? null : !hasClips;
+}
+
+let speechRun = 0;
+let playing: HTMLAudioElement | null = null;
+
+function playToEnd(url: string): Promise<boolean> {
+  if (typeof Audio === 'undefined') return Promise.resolve(false);
+  return new Promise((resolve) => {
+    const a = new Audio(url);
+    playing = a;
+    a.onended = () => resolve(true);
+    a.onerror = () => resolve(false);
+    a.play().catch(() => resolve(false));
+  });
+}
+
+function sayToEnd(text: string, lang: string): Promise<void> {
+  const s = synth();
+  const voice = voiceFor(lang);
+  if (!s || !voice || typeof SpeechSynthesisUtterance === 'undefined') return Promise.resolve();
+  return new Promise((resolve) => {
+    const u = new SpeechSynthesisUtterance(text);
+    u.voice = voice;
+    u.lang = voice.lang;
+    u.rate = 0.8;
+    // some browsers never fire "end": do not wait for ever
+    const timer = setTimeout(resolve, 3000 + 200 * text.length);
+    u.onend = u.onerror = () => {
+      clearTimeout(timer);
+      resolve();
+    };
+    s.speak(u);
+  });
+}
+
+/**
+ * Speaks several parts one after another, each in its own language (a prompt, then a letter): a
+ * pre-generated clip when there is one, otherwise the browser voice. A new call stops the previous one.
+ */
+export function speakAll(parts: { text: string; lang: string }[]) {
+  stopSpeaking();
+  const run = speechRun;
+  void (async () => {
+    for (const part of parts) {
+      if (!part.text) continue;
+      const clips = await clipsFor(part.lang);
+      if (run !== speechRun) return;
+      const file = clips?.[part.text.toLocaleLowerCase(part.lang)];
+      const url = file ? `/sounds/${part.lang}/${file}` : null;
+      const played = url ? await playToEnd(url) : false;
+      if (run !== speechRun) return;
+      if (played) continue;
+      if (url) reportMissing(url, `Sound clip ${url} for "${part.text}" could not be played.`);
+      if (voiceFor(part.lang)) {
+        await sayToEnd(part.text, part.lang);
+      } else if (!clips) {
+        reportMissing(
+          part.lang,
+          `Audio clips for "${part.lang}" are missing (/sounds/${part.lang}/manifest.json) and the browser has no ` +
+            `voice for it: generate them with "node scripts/generate-clips.mjs ${part.lang}".`,
+        );
+      }
+      if (run !== speechRun) return;
+    }
+  })();
+}
+
+/** Plays a recorded sound file; resolves false when it cannot be played (missing file, no audio). */
+export async function playFile(url: string): Promise<boolean> {
+  if (typeof Audio === 'undefined') return false;
+  try {
+    await new Audio(url).play();
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 export function stopSpeaking() {
+  speechRun++;
   synth()?.cancel();
+  playing?.pause();
+  playing = null;
 }
 
 // --- the child's sound switch -------------------------------------------------------------------------

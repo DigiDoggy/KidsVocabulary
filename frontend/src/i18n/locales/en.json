@@ -26,6 +26,8 @@
     "PIN_LOCKED": "Too many wrong PINs. Parent mode is locked for 5 minutes.",
     "FORBIDDEN": "Not allowed in this mode.",
     "SESSION_CLOSED": "This training session is already closed.",
+    "NO_PICTURE": "No picture fits this word well enough. You can type one in.",
+    "AI_UNAVAILABLE": "The AI is not available right now. Try again later or type a picture in.",
     "offline": "No internet connection. The app will continue when it is back."
   },
   "languages": {
@@ -230,11 +232,13 @@
     },
     "setFull": "The set is full",
     "addEmoji": "Picture (optional)",
-    "emojiHint": "One emoji, e.g. from the emoji keyboard",
+    "emojiHint": "One emoji, e.g. from the emoji keyboard. Left empty, the AI picks one if it can.",
     "emojiInvalid": "Enter a single emoji",
     "changeEmoji": "Change the picture for \"{word}\"",
     "emojiFor": "Picture for \"{word}\"",
     "removeEmoji": "No picture",
+    "suggestEmoji": "Ask the AI",
+    "suggestEmojiAgain": "Another one from the AI",
     "fillNoneAiDown": "No words were added: the word suggestion service is not available right now, and the built-in dictionary has no words for this topic. Try again in a few minutes or pick a topic from the list.",
     "fillShortAiDown": "Added {added} of {requested} words: the word suggestion service is not available right now, so only the built-in dictionary was used. Try again in a few minutes.",
     "fillNone": "No new words were found for this topic. Pick another topic or add words by hand.",
@@ -444,5 +448,67 @@
   "a11y": {
     "skip": "Skip to content",
     "mainNav": "Main"
+  },
+  "little": {
+    "hello": "Hi, {name}!",
+    "gamesLabel": "Games",
+    "games": {
+      "LETTER_INTRO": "Letters",
+      "FIND_LETTER": "Find the letter",
+      "NUMBERS": "Numbers"
+    },
+    "album": "Stickers",
+    "albumEmpty": "Your stickers will live here",
+    "albumPage": "Page {page}",
+    "whereIs": "Where is the letter",
+    "whereIsAfter": "",
+    "findAmount": "Find this many",
+    "howMany": "How many?",
+    "listen": "Listen again",
+    "letterLabel": "Letter {letter}",
+    "groupLabel_one": "{count} thing",
+    "groupLabel_other": "{count} things",
+    "prev": "Back",
+    "next": "Next",
+    "home": "Home",
+    "again": "Again",
+    "wellDone": "Well done!",
+    "newSticker": "A new sticker for your album!",
+    "pageComplete": "A whole page is full!",
+    "timeUp": "That's all for today!",
+    "timeUpNote": "Time to rest. Let's play again tomorrow. Call a grown-up.",
+    "extend": "Add 10 minutes",
+    "extendTitle": "Parent PIN for 10 more minutes",
+    "extendConfirm": "Add 10 minutes"
+  },
+  "toddler": {
+    "title": "Toddler area (ages 2–4)",
+    "hint": "Letter and number games for little ones. They open instead of weeks while the child is younger than 5, or always if you choose so.",
+    "nowToddler": "The child now opens the toddler area",
+    "nowSchool": "The child now opens the usual area",
+    "area": "Area",
+    "areas": {
+      "AUTO": "By age (younger than 5 = toddler)",
+      "TODDLER": "Always toddler",
+      "SCHOOL": "Always the usual area"
+    },
+    "lettersLang": "Learn letters in",
+    "noSound": "No sound for {language} on this device: the browser has no voice for it and the audio clips are missing. The games still work, but silently.",
+    "dailyMinutes": "Minutes a day (0 = no limit)",
+    "games": "Games",
+    "saved": "Saved",
+    "playedToday": "Today: {minutes} min",
+    "stickers_one": "{count} sticker",
+    "stickers_other": "{count} stickers",
+    "letters": "Letters",
+    "digits": "Digits",
+    "status": {
+      "NOT_MET": "not met yet",
+      "SEEN": "seen",
+      "KNOWN": "knows"
+    },
+    "leftToday": "Left today: {minutes} min",
+    "extraToday": "added: {minutes} min",
+    "extend": "+10 minutes"
   }
 }

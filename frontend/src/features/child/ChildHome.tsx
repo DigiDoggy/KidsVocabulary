@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+import { Link, Navigate } from 'react-router-dom';
 import { gameMenu, myGarden } from '../../api/client';
 import type { HomeMonth, HomeWeek } from '../../api/types';
 import { ErrorMessage } from '../../components/ui';
@@ -13,6 +13,7 @@ export function ChildHome() {
   const { t } = useI18n();
   const { home } = useChildContext();
   usePageTitle(home.child.name);
+  if (home.child.toddler) return <Navigate to="/child/little" replace />;
   return (
     <div className="kid__page">
       <h1 className="kid__hello">{t('kid.hello', { name: home.child.name })}</h1>

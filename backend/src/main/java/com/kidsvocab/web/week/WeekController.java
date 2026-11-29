@@ -80,6 +80,11 @@ public class WeekController {
         return WeekResponse.of(weeks.changeEmoji(user, weekId, wordId, request.emoji()));
     }
 
+    @PostMapping("/weeks/{weekId}/words/{wordId}/emoji/suggest")
+    public WeekResponse suggestEmoji(CurrentUser user, @PathVariable long weekId, @PathVariable long wordId) {
+        return WeekResponse.of(weeks.suggestEmoji(user, weekId, wordId));
+    }
+
     @DeleteMapping("/weeks/{weekId}/words/{wordId}")
     public WeekResponse removeWord(CurrentUser user, @PathVariable long weekId, @PathVariable long wordId) {
         return WeekResponse.of(weeks.removeWord(user, weekId, wordId));

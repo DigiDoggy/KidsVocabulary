@@ -49,6 +49,8 @@ public class ApiExceptionHandler extends ResponseEntityExceptionHandler {
             case INVALID_CREDENTIALS, INVALID_REFRESH_TOKEN -> HttpStatus.UNAUTHORIZED;
             case INVALID_PIN, FORBIDDEN -> HttpStatus.FORBIDDEN;
             case PIN_LOCKED -> HttpStatus.TOO_MANY_REQUESTS;
+            case NO_PICTURE -> HttpStatus.UNPROCESSABLE_ENTITY;
+            case AI_UNAVAILABLE -> HttpStatus.SERVICE_UNAVAILABLE;
         };
     }
 }

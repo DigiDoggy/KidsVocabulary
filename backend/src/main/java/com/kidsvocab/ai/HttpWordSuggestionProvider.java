@@ -16,7 +16,7 @@ import java.util.Map;
 
 /**
  * Shared HTTP handling for JSON-over-HTTP model APIs: one POST, error mapping, and parsing of the
- * model's text answer into words or filler letters.
+ * model's text answer into words, filler letters or a picture.
  */
 abstract class HttpWordSuggestionProvider implements WordSuggestionProvider {
 
@@ -50,6 +50,16 @@ abstract class HttpWordSuggestionProvider implements WordSuggestionProvider {
             throw invalid("the JSON has no letters", null);
         }
         return letters.asText();
+    }
+
+    @Override
+    public final String picture(PictureRequest request) {
+        JsonNode emoji = parseJson(ask(PicturePrompt.system(), PicturePrompt.user(request), PicturePrompt.SCHEMA))
+                .path("emoji");
+        if (!emoji.isTextual()) {
+            throw invalid("the JSON has no emoji", null);
+        }
+        return emoji.asText();
     }
 
     /** Sends one prompt and returns the model's text answer. */

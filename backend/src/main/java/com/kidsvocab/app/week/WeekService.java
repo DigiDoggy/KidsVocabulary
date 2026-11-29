@@ -58,12 +58,13 @@ public class WeekService {
     private final DictionaryQueries dictionary;
     private final WordSuggestionSource suggestions;
     private final WeekLifecycleService lifecycle;
+    private final WordPictures pictures;
     private final Clock clock;
 
     public WeekService(ChildRepository children, StudyWeekRepository weeks, WeekWordRepository words,
                        StudyMonthRepository months, CarryOverRepository carryOvers, ConceptRepository concepts,
                        ParentWords parentWords, DictionaryQueries dictionary, WordSuggestionSource suggestions,
-                       WeekLifecycleService lifecycle, Clock clock) {
+                       WeekLifecycleService lifecycle, WordPictures pictures, Clock clock) {
         this.children = children;
         this.weeks = weeks;
         this.words = words;
@@ -74,6 +75,7 @@ public class WeekService {
         this.dictionary = dictionary;
         this.suggestions = suggestions;
         this.lifecycle = lifecycle;
+        this.pictures = pictures;
         this.clock = clock;
     }
 
@@ -157,7 +159,8 @@ public class WeekService {
 
     /**
      * Adds a word typed by the parent: native word plus its translation, optional extra spellings and an
-     * optional emoji (the dictionary's emoji is used when none is given).
+     * optional emoji. When none is given the dictionary's emoji is used, and a word without one gets a
+     * picture from the AI provider if it finds one that fits.
      */
     @Transactional
     public WeekDetails addManualWord(CurrentUser user, long weekId, String source, String target,
@@ -175,9 +178,14 @@ public class WeekService {
                 accepted.add(normalized);
             }
         }
-        ownConcept(user, conceptId).filter(c -> picture != null).ifPresent(c -> c.changeEmoji(picture));
+        if (picture == null && card.emoji() == null) {
+            picture = pictures.pick(card.primaryAnswer(), child.getTargetLang(), card.prompt(), child.getNativeLang(),
+                    List.of()).emoji();
+        }
+        String chosen = picture;
+        ownConcept(user, conceptId).filter(c -> chosen != null).ifPresent(c -> c.changeEmoji(chosen));
         addCard(child, week, new Card(conceptId, card.prompt(), card.primaryAnswer(), List.copyOf(accepted),
-                picture != null ? picture : card.emoji()), WordSource.MANUAL);
+                chosen != null ? chosen : card.emoji()), WordSource.MANUAL);
         return details(week);
     }
 
@@ -192,6 +200,29 @@ public class WeekService {
         String picture = emojiOrNull(emoji);
         word.changeEmoji(picture);
         ownConcept(user, word.getConceptId()).ifPresent(c -> c.changeEmoji(picture));
+        return details(week);
+    }
+
+    /**
+     * Asks the AI provider for another picture of a word in a draft (any picture if it has none) and keeps it
+     * the same way as {@link #changeEmoji}.
+     */
+    @Transactional
+    public WeekDetails suggestEmoji(CurrentUser user, long weekId, long wordId) {
+        StudyWeek week = draft(user, weekId);
+        Child child = childOf(week);
+        WeekWord word = words.findByIdAndWeekId(wordId, week.getId()).orElseThrow(() -> AppException.notFound("Word"));
+        List<String> avoid = word.getEmoji() == null ? List.of() : List.of(word.getEmoji());
+        WordPictures.Pick pick = pictures.pick(word.getPrimaryAnswer(), child.getTargetLang(), word.getPromptText(),
+                child.getNativeLang(), avoid);
+        switch (pick.outcome()) {
+            case UNAVAILABLE -> throw new AppException(Code.AI_UNAVAILABLE, "The picture service is not available");
+            case NONE -> throw new AppException(Code.NO_PICTURE, "No other picture fits this word");
+            case FOUND -> {
+                word.changeEmoji(pick.emoji());
+                ownConcept(user, word.getConceptId()).ifPresent(c -> c.changeEmoji(pick.emoji()));
+            }
+        }
         return details(week);
     }
 

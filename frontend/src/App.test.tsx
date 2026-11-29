@@ -235,6 +235,33 @@ describe('App', () => {
       expect(api.called('PUT', '/weeks/5/words/1/emoji')[1].body).toEqual({ emoji: null });
     });
 
+    it('asks the AI for another picture and explains when it finds none', async () => {
+      const withPoodle = draft();
+      withPoodle.words = [{ ...withPoodle.words[0], emoji: '🐩' }, withPoodle.words[1]];
+      const replies = [
+        { body: withPoodle },
+        { status: 422, body: { code: 'NO_PICTURE', detail: 'none' } },
+        { status: 503, body: { code: 'AI_UNAVAILABLE', detail: 'down' } },
+      ];
+      const api = mockApi({
+        ...signedInParent,
+        'GET /weeks/5': draft(),
+        'POST /weeks/5/words/1/emoji/suggest': () => replies.shift() as { status?: number; body: unknown },
+      });
+      renderAt('/weeks/5');
+
+      await userEvent.click(await screen.findByRole('button', { name: 'Change the picture for "koer"' }));
+      await userEvent.click(screen.getByRole('button', { name: 'Another one from the AI' }));
+      await waitFor(() => expect(screen.getByLabelText('Picture for "koer"')).toHaveValue('🐩'));
+      expect(api.called('POST', '/weeks/5/words/1/emoji/suggest')).toHaveLength(1);
+
+      await userEvent.click(screen.getByRole('button', { name: 'Another one from the AI' }));
+      expect(await screen.findByText(/No picture fits this word/)).toBeInTheDocument();
+      await userEvent.click(screen.getByRole('button', { name: 'Another one from the AI' }));
+      expect(await screen.findByText(/The AI is not available right now/)).toBeInTheDocument();
+      expect(screen.getByLabelText('Picture for "koer"')).toHaveValue('🐩');
+    });
+
     it('fills up with the chosen topic', async () => {
       const api = mockApi({ ...signedInParent, 'GET /weeks/5': draft(), 'POST /weeks/5/suggest': draft({ missing: 0 }) });
       renderAt('/weeks/5');

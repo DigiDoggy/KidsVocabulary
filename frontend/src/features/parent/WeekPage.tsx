@@ -11,6 +11,7 @@ import {
   removeWord,
   replaceWord,
   setWordEmoji,
+  suggestWordEmoji,
   unscheduleWeek,
   updateWeek,
   weekStats,
@@ -377,6 +378,15 @@ function WordEmojiEditor({
     }
   }
 
+  /** Keeps the editor open, so the parent can ask again if the new picture does not fit either. */
+  async function askAi() {
+    const week2 = await run(() => suggestWordEmoji(week.id, word.id));
+    if (week2) {
+      onChange(week2);
+      setValue(week2.words.find((w) => w.id === word.id)?.emoji ?? '');
+    }
+  }
+
   if (!open) {
     return (
       <button
@@ -414,6 +424,9 @@ function WordEmojiEditor({
       />
       <button className="btn btn--small btn--primary" disabled={busy || !valid}>
         {t('common.save')}
+      </button>
+      <button type="button" className="btn btn--small btn--ghost" disabled={busy} onClick={askAi}>
+        {t(word.emoji ? 'week.suggestEmojiAgain' : 'week.suggestEmoji')}
       </button>
       {word.emoji && (
         <button type="button" className="btn btn--small btn--danger-ghost" disabled={busy} onClick={() => save('')}>

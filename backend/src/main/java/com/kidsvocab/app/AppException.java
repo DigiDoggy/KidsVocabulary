@@ -13,7 +13,11 @@ public class AppException extends RuntimeException {
         PIN_LOCKED,
         FORBIDDEN,
         /** The training session is already completed or closed (e.g. the week ended). */
-        SESSION_CLOSED
+        SESSION_CLOSED,
+        /** The AI provider could not find a picture that fits the word. */
+        NO_PICTURE,
+        /** The AI provider is not configured, failing or out of quota. */
+        AI_UNAVAILABLE
     }
 
     private final Code code;

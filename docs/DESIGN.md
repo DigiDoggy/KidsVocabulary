@@ -159,6 +159,7 @@ Access tokens are HS256-signed JWTs (`JWT_SECRET`, at least 32 bytes). Refresh t
 | POST | `/weeks/{weekId}/words` | add manually `{source, target, extraAnswers[], emoji?}`; reuses a dictionary concept when the pair is known |
 | DELETE | `/weeks/{weekId}/words/{wordId}` | remove a word (not a carried-over one) |
 | PUT | `/weeks/{weekId}/words/{wordId}/emoji` | `{emoji}` → set or clear (blank) the word's picture (DRAFT only) |
+| POST | `/weeks/{weekId}/words/{wordId}/emoji/suggest` | ask the AI for another picture (DRAFT only); 422 `NO_PICTURE`, 503 `AI_UNAVAILABLE` |
 | POST | `/weeks/{weekId}/words/{wordId}/replace` | `{topic?}` → replace with another suggestion |
 | POST | `/weeks/{weekId}/suggest` | `{topic?}` fill up to `wordCount` (AI → dictionary fallback) |
 | POST | `/weeks/{weekId}/launch` | full set required; a week for this Monday → `ACTIVE`, for next Monday → `SCHEDULED` |
@@ -523,7 +524,11 @@ modes of milestone 10 do not use them.
   concept completed with a German word gets it only if it had none. A week word copies the concept's
   emoji and is frozen with the set; while the week is a draft the parent can set or clear it
   (`PUT /weeks/{weekId}/words/{wordId}/emoji {emoji}`) or give one when typing a word in. This changes the
-  shared dictionary never, the parent's own words always. The child sees the emoji above the prompt in the
+  shared dictionary never, the parent's own words always.
+  A typed-in word with no picture given and none in the dictionary asks the AI for one emoji (target word
+  plus its translation; an empty answer means "nothing fits"). In a draft the parent can also ask the AI
+  for another picture (`POST .../emoji/suggest`, the current one is excluded). Both go through the
+  provider cooldown and `ai_request_log`, which is written in its own transaction. The child sees the emoji above the prompt in the
   typing mode (`current.emoji` in the session API).
 - **Reactions.** Pure CSS/SVG animations, no image assets per reaction:
   - correct: a thumbs-up pops out of the word and slides back, or a winking smiley (picked at random);
@@ -630,7 +635,165 @@ Implementation details (decided 2026-11-24):
   mode menu or given by the parent as tasks with their own word lists (manual or AI).
 - Sound is switched on and off by the child with one toggle icon on the training screen; no parent setting.
 
-### 5.2 Future: mobile app (open item)
+### 5.2 Toddler area (ages 2–4)
+
+Goal: short, playful sessions for children who cannot read or type yet: letters, sounds and digits for
+ages 3–4, shapes, colours and counting for ages 2–3. Nothing here is scored the way weeks are (§3.2):
+there are no week points, no monthly result and no "wrong". Ideally a parent sits next to the child.
+
+| Milestone | Scope | Outcome |
+|---|---|---|
+| **12. Toddler shell, letters and numbers** | Toddler home, parent settings (mode, letters language, sections, time limit), recorded letter sounds, letter intro, find the letter, numbers as amounts, stickers, simple report | A 3–4 year old can meet letters and digits and the parent sees what is known |
+| **13. Tracing, first sound, colouring** | Tracing letters and digits with a finger, first sound of a word, letter colouring | The child draws letters and hears how words start |
+| **14. Shapes, colours, counting (ages 2–3)** | Sorting, counting objects, memory pairs, puzzle, shadows | The youngest children have their own games |
+
+#### Shared rules for every toddler game
+
+- **Who gets the toddler area.** The child profile gets `area`: `AUTO` (default), `TODDLER` or `SCHOOL`.
+  `AUTO` means toddler while the child is younger than 5 by the birth date; without a birth date `AUTO`
+  means school. After the profile is picked, a toddler goes to `/child/little` instead of `/child`.
+  The school area (weeks, games, garden) stays as it is.
+- **Screen.** No text the child must read: big pictures, every instruction is spoken, targets at least
+  64 px, one task on the screen at a time. Portrait and landscape tablets.
+- **Feedback.** A right answer gets a cheer (the reactions of milestone 9). A wrong tap gets a gentle
+  "try again" sound and the right answer wiggles after the second miss; nothing is crossed out, no
+  trombone and no finger. There is no timer on an answer.
+- **Session.** A game round is short (5 tasks, about 2–3 minutes) and ends with a sticker (see below).
+- **Time limit.** The parent sets daily minutes (default 10, off possible). When the time is up, the
+  current round finishes and a calm "That's all for today" screen appears; leaving it needs the parent PIN.
+  Minutes are counted on the server per child and day (in the family's time zone). The parent can add
+  10 minutes for today: on the child page, or on the "That's all for today" screen with the PIN.
+- **Sections.** The parent switches each game on or off for the child; all are on by default.
+- **Stickers.** Every finished round adds one sticker (an emoji from a fixed child-friendly set) to the
+  child's album; a full page (12) gives a big animated "page complete". Stickers are only for fun and
+  never convert into points or the monthly reward.
+- **Report (parent).** Per letter and digit: not met yet / seen / known. "Known" means the last three
+  answers about it were right on the first tap. Shown on the child page as a letter grid.
+- **Sound.** Prompts are spoken with the Web Speech API in the child's UI language (the native one),
+  letters, words and digit names in the letters language. Letter sounds
+  (the phoneme "m", not the name "em") come from recorded audio files (see "Letter sounds").
+- Everything the toddler area adds is shown in the child area and the parent child page only.
+
+#### Letters language and alphabet data
+
+- The parent picks the **letters language** per child: any language with an alphabet (ru, et, en, de), not only
+  the child's native or target one; default native.
+- Each language has a fixed, checked alphabet file in the frontend bundle (not AI): per letter the
+  upper and lower case form, the sound file, whether it has a sound of its own (the Russian hard and soft signs do not:
+  they appear in the intro but never in sound games), and 1–3 example words with an emoji, each starting
+  with that sound (Russian "a — arbuz 🍉", watermelon). Russian 33 letters, Estonian 27 (with š, ž, õ, ä, ö, ü;
+  letters used only in loanwords are left out of sound games), English 26, German 30 (with ä, ö, ü, ß).
+- Digits 0–9 are shared; their names are spoken in the letters language.
+
+#### Letter sounds (recorded)
+
+- One short audio file per letter sound and language under `frontend/public/sounds/{lang}/`
+  (about 30 files per language, Opus or MP3, a few KB each, cached by the browser).
+- Open question: where the recordings come from (a parent records them in the app, existing freely
+  licensed recordings, or recorded once for the project). Until the files exist, a letter without a
+  recording falls back to its example word ("m … mjach").
+- **Generated clips for languages without a browser voice (decided 2026-11-25, voice changed 2026-11-29).**
+  Browsers on macOS, iOS and most Android devices have no Estonian voice, so the toddler area would be silent
+  in Estonian. The Estonian letter names (32, with c, q, w, x, y) and the numbers 0–20 come from Google Gemini
+  3.8 Flash TTS (`gemini-3.8-flash-tts` through the Agent Platform `generateContent` method, voice Leda,
+  one request per set with a short "teacher speaks clearly to children" instruction). The answer (WAV, 24 kHz)
+  is cut at the pauses (a letter ends after more than 0.3 s of silence, so the closure before a final t/k
+  stays inside "jott", "zett", "igrek"; 60 ms of silence kept on each side). The model speaks a short
+  introduction before the list; it is cut off. Other voices were compared (TartuNLP Neurokone, Piper
+  `et_EE-news-medium`, Google Chirp 3 HD) and not used: Chirp 3 HD mispronounced single letters such as "ii",
+  and Piper's espeak phonemes are wrong for some Estonian words.
+- **Files.** `frontend/public/sounds/et/letters/NN-name.wav` and `numbers/NN.wav`, WAV without compression (the
+  user chose quality over size; about 25 KB per clip), listed in `manifest.json` (`{"j": "letters/10-j.wav",
+  "7": "numbers/07.wav"}`, texts in lower case). `speakAll` plays a clip when the manifest has one and the
+  browser voice otherwise, part after part. Example words and prompts have no clips yet;
+  `frontend/scripts/generate-clips.mjs` (TartuNLP or Azure) can add them and keeps existing entries.
+- **Clips are not in git** (`frontend/public/sounds/` is ignored). Missing clips never break the app: a
+  missing manifest (404, or the SPA page that nginx serves for unknown paths) counts as "no clips"; a
+  language with neither clips nor a browser voice stays silent and logs one console error, and the parent's
+  toddler card shows a warning (`useSoundMissing`).
+- **Paid requests.** Gemini TTS has no free tier (about EUR 0.015 per set of 21–32 short clips); new requests
+  are made only after the user agrees.
+
+#### Milestone 12 games
+
+- **Letter intro.** A big letter, its sound, then the example words with pictures; arrows to the next or
+  previous letter. It opens at the first letter the child has not met yet, in alphabet order.
+- **Find the letter (changed 2026-11-29).** Three letters to pick from; the asked letter is only heard, never shown (the prompt reads "Kus on … täht?"). The prompt is spoken from clips in
+  the child's language around the letter name: Estonian "Kus on" + letter + "täht?" (`little.whereIs` and
+  `little.whereIsAfter`, empty in languages that need no word after the letter). Which letter is asked is a
+  weighted random choice (`letterWeights`): a letter the child is learning (seen, not known) counts 3, a known
+  one 1 (it still comes back now and then), the next two letters never met 2, every other letter 0 until its
+  turn; each recent first-tap miss adds 3 (at most 3 misses). A miss counts one up, a right first tap one down;
+  the counts live while the game is open, across rounds. The previous letter is never asked twice in a row.
+  Letters that look alike (Russian sha/shcha, b/d, O/Q) are not offered together until both are "known".
+- **Numbers as amounts.** A digit and two or three groups of dots or objects; the child taps the group
+  that matches (and the reverse: a group and two digits). Up to 3 first, then up to 5, then up to 10.
+
+#### Milestone 12 implementation details (2026-11-25)
+
+- **Storage (V11).** `toddler_settings(child_id, area, letters_lang, daily_minutes, games)`: a missing row
+  means the defaults (AUTO, native, 10 minutes, all games); the native language is stored as null so it
+  follows a later profile change. `toddler_progress(child_id, kind, lang, item, last_results)` with
+  `lang = '*'` for digits; `toddler_day(child_id, day, seconds_played, extra_seconds)`;
+  `sticker(child_id, emoji, earned_at)`.
+- **Rules (`core.toddler`).** `ToddlerArea.isToddler(birthDate, today)`; `ItemProgress` keeps the last
+  three first-tap results (known = three right); `PlayTime` (seconds left, one report counts 1–60 s);
+  `Stickers` (a fixed set of friendly emoji, a page of 12).
+- **API.** Child mode: `GET /me/little` (games, letters language, seconds left, stickers, met items),
+  `POST /me/little/time {seconds}` (every 15 s while the screen is visible), `POST /me/little/items
+  {kind, item, result: SEEN|RIGHT|WRONG}` (only the first tap of a task), `POST /me/little/rounds {game}`
+  (a sticker; 409 for a switched-off game), `POST /me/little/extend {pin}` (10 more minutes today; the PIN is
+  checked like the switch to parent mode and counts towards the same lock, the device stays in child mode).
+  Parent mode: `GET/PUT /children/{id}/little` (settings plus report: played, added and left today),
+  `POST /children/{id}/little/extend` (10 more minutes today). `GET /me/home` tells the child UI whether to open the toddler area (`child.toddler`).
+- **Time limit.** The server only counts; the screen shows "That's all for today" once nothing is left,
+  after the current round. The parent button (PIN) at the top stays, as everywhere in child mode; the screen
+  also has "Add 10 minutes" (PIN). Added time is kept apart from played time (`extra_seconds`), so the
+  report still shows how long the child really played.
+- **Alphabets.** `frontend/src/i18n/locales/alphabet/{ru,et,en,de}.json`; the Estonian and German example
+  words were not checked by a native speaker. A letter gets `"recorded": true` once its sound file exists
+  (`/sounds/{lang}/u{code point}.mp3`); until then the letter and its first example word are spoken.
+- **Parent UI.** A "Toddler area" card on the child page: area, letters language, minutes a day, games,
+  and a letter and digit grid coloured by status, with minutes played today and the sticker count.
+
+#### Milestone 13 games
+
+- **Tracing.** A big letter or digit drawn as a dotted outline with numbered stroke arrows. The child drags
+  a finger along each stroke; the stroke counts when it passes its checkpoints in order within a tolerance
+  (no image comparison, no AI). A finished glyph sparkles and gets a star. Stroke data (paths and
+  checkpoints) is a hand-made data file per glyph; capital print letters and digits first.
+- **First sound.** A picture and its word are spoken ("ball"); the child picks the first sound out of two
+  letters (each letter plays its sound when tapped).
+- **Colouring.** A big letter whose inside holds a picture for it; tapping a region fills it with the
+  picked colour (tap-to-fill, no freehand drawing). Finished pictures go into the album.
+
+#### Milestone 14 games (ages 2–3)
+
+- **Sorting.** Drag objects into two baskets by colour, then by size (big/small), then by shape.
+- **Counting objects.** "How many apples?": each object lights up and is counted aloud, then the child
+  picks the number of dots (up to 3, then 5).
+- **Memory pairs.** 4, then 6 cards; a pair stays open and its word is spoken.
+- **Puzzle.** One picture cut into 2, 3 or 4 pieces; pieces snap into place near their spot.
+- **Shadows.** A picture and two or three silhouettes; the child taps the matching shadow.
+- Pictures come from the emoji set and the shared SVG drawings; no per-item image files.
+
+#### Storage (all milestones)
+
+- `child`: `area`, `letters_lang`, `daily_minutes`, `toddler_sections` (a small set of game codes).
+- `toddler_item_progress(child_id, kind LETTER|DIGIT, item, lang, last_results)`: the last three
+  first-tap results; a few bytes per letter.
+- `toddler_day(child_id, day, seconds_played)` for the time limit; `sticker(child_id, emoji, earned_at)`.
+
+#### Decisions (2026-11-25)
+
+- Scope as above: the 2–3 and 3–4 year games the user picked, split into milestones 12–14.
+- The parent picks the letters language per child (native or target; since 2026-11-25 any of ru/et/en/de).
+- Letter sounds (phonemes) are recorded audio, not speech synthesis; the source of the recordings is still open.
+  Letter names, words, digits and prompts are synthesised clips (see above).
+- The toddler area opens by age (younger than 5) and the parent can switch it by hand.
+- Parent tools: daily time limit, sections on/off, a simple "known letters" report and a sticker album.
+
+### 5.3 Future: mobile app (open item)
 
 A mobile version (native app or installable PWA) must keep its on-device database small. The approach is
 not designed yet; ideas to weigh when the time comes:
