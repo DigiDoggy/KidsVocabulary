@@ -2483,11 +2483,186 @@ h1,
   border-color: var(--kid-star);
 }
 
+/* tracing, first sound, colouring */
+
+.little-trace,
+.little-colouring {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  width: 100%;
+}
+
+.little-trace__glyph,
+.little-colouring .little-colour {
+  /* small enough that the palette and the "Ready" button stay on a tablet screen */
+  width: min(70vw, 360px, max(220px, calc((100vh - 300px) * 0.75)));
+  aspect-ratio: 120 / 160;
+  background: var(--kid-surface);
+  border-radius: 32px;
+  box-shadow: 0 8px 0 var(--kid-lift);
+  touch-action: none;
+  user-select: none;
+}
+
+.little-trace__track {
+  fill: none;
+  stroke: var(--kid-line);
+  stroke-width: 18;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.little-trace__guide {
+  fill: none;
+  stroke: var(--kid-lift);
+  stroke-width: 2.5;
+  stroke-dasharray: 1 6;
+  stroke-linecap: round;
+}
+
+.little-trace__guide.is-current {
+  stroke: var(--kid-muted);
+}
+
+.little-trace__ink {
+  fill: none;
+  stroke: var(--kid-go);
+  stroke-width: 14;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.little-trace__glyph.is-done .little-trace__ink {
+  stroke: var(--kid-star);
+  animation: pop 0.5s ease;
+  transform-origin: center;
+}
+
+.little-trace__start circle {
+  fill: var(--kid-star);
+  animation: little-pulse 1.2s ease-in-out infinite;
+}
+
+.little-trace__start text {
+  font: 700 11px var(--kid-word-font);
+  fill: #ffffff;
+  text-anchor: middle;
+  pointer-events: none;
+}
+
+.little-trace__arrow {
+  fill: var(--kid-star-text);
+}
+
+@keyframes little-pulse {
+  50% {
+    opacity: 0.6;
+  }
+}
+
+.little-trace__emoji {
+  font-size: 4.5rem;
+  line-height: 1;
+}
+
+.little-picture {
+  display: grid;
+  place-items: center;
+  width: 180px;
+  height: 180px;
+  font-size: 7rem;
+  line-height: 1;
+  background: var(--kid-surface);
+  border: 0;
+  border-radius: 40px;
+  box-shadow: 0 8px 0 var(--kid-lift);
+  cursor: pointer;
+}
+
+.little-colour__shape {
+  fill: #ffffff;
+  stroke: var(--kid-lift);
+  stroke-width: 1.5;
+  stroke-dasharray: 3 3;
+  cursor: pointer;
+}
+
+.little-colour__shape.is-filled {
+  stroke-dasharray: none;
+}
+
+.little-colour__edge {
+  fill: none;
+  stroke: var(--kid-ink);
+  stroke-width: 22;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.little-colour__stroke {
+  fill: none;
+  stroke: #ffffff;
+  stroke-width: 17;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  cursor: pointer;
+}
+
+.little-colour [role='button']:focus {
+  outline: none;
+}
+
+.little-colour [role='button']:focus-visible {
+  filter: drop-shadow(0 0 3px var(--kid-star));
+}
+
+.little-palette {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+.little-palette__swatch {
+  width: 64px;
+  height: 64px;
+  border: 4px solid var(--kid-surface);
+  border-radius: 50%;
+  box-shadow: 0 var(--kid-press) 0 var(--kid-lift);
+  cursor: pointer;
+}
+
+.little-palette__swatch.is-picked {
+  border-color: var(--kid-ink);
+  transform: scale(1.12);
+}
+
+.little-pictures {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+  gap: 14px;
+  width: min(100%, 520px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.little-pictures .little-colour {
+  width: 100%;
+  aspect-ratio: 120 / 160;
+  background: var(--kid-surface);
+  border-radius: 18px;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .little-option--right,
   .little-option--oops,
   .little-option--hint,
-  .little__sticker {
+  .little__sticker,
+  .little-trace__start circle,
+  .little-trace__glyph.is-done .little-trace__ink {
     animation: none;
   }
 }

@@ -498,7 +498,10 @@
       "LETTER_INTRO": "Буквы",
       "FIND_LETTER": "Найди букву",
       "NUMBERS": "Цифры",
-      "FIND_NUMBER": "Найди цифру"
+      "FIND_NUMBER": "Найди цифру",
+      "TRACING": "Обведи",
+      "FIRST_SOUND": "Первый звук",
+      "COLOURING": "Раскраска"
     },
     "album": "Наклейки",
     "albumEmpty": "Здесь будут твои наклейки",
@@ -526,7 +529,26 @@
     "timeUpNote": "Пора отдохнуть. Поиграем завтра. Позови взрослого.",
     "extend": "Продлить на 10 минут",
     "extendTitle": "PIN родителя, чтобы продлить на 10 минут",
-    "extendConfirm": "Продлить"
+    "extendConfirm": "Продлить",
+    "traceLabel": "Обведи {glyph} пальчиком",
+    "firstSound": "С какой буквы начинается?",
+    "pictureLabel": "Картинка: послушать слово",
+    "colourLabel": "Раскрась {glyph}",
+    "regionLabel": "Часть {n}",
+    "palette": "Цвета",
+    "colours": {
+      "red": "Красный",
+      "orange": "Оранжевый",
+      "yellow": "Жёлтый",
+      "green": "Зелёный",
+      "lightBlue": "Голубой",
+      "blue": "Синий",
+      "purple": "Фиолетовый",
+      "pink": "Розовый"
+    },
+    "ready": "Готово!",
+    "pictures": "Мои картинки",
+    "pictureOf": "Картинка {glyph}"
   },
   "toddler": {
     "title": "Малыш (2–4 года)",

@@ -355,7 +355,14 @@ export interface Garden {
 
 // --- toddler area ------------------------------------------------------------------------------------
 
-export type ToddlerGame = 'LETTER_INTRO' | 'FIND_LETTER' | 'NUMBERS' | 'FIND_NUMBER';
+export type ToddlerGame =
+  | 'LETTER_INTRO'
+  | 'FIND_LETTER'
+  | 'NUMBERS'
+  | 'FIND_NUMBER'
+  | 'TRACING'
+  | 'FIRST_SOUND'
+  | 'COLOURING';
 export type ToddlerArea = 'AUTO' | 'TODDLER' | 'SCHOOL';
 export type ToddlerItemKind = 'LETTER' | 'DIGIT';
 /** HARD: the latest first tap was wrong (the child mixes it up). */
@@ -379,6 +386,14 @@ export interface Little {
   items: ToddlerItem[];
   /** false: the right answer does not wiggle after two misses */
   hints: boolean;
+  /** the newest finished colouring pictures, oldest of them first */
+  colourings: Colouring[];
+}
+
+export interface Colouring {
+  glyph: string;
+  /** the palette index of every region, in region order */
+  colours: number[];
 }
 
 export interface NewSticker {

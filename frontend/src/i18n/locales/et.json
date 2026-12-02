@@ -456,7 +456,10 @@
       "LETTER_INTRO": "Tähed",
       "FIND_LETTER": "Leia täht",
       "NUMBERS": "Numbrid",
-      "FIND_NUMBER": "Leia number"
+      "FIND_NUMBER": "Leia number",
+      "TRACING": "Joonista järele",
+      "FIRST_SOUND": "Esimene häälik",
+      "COLOURING": "Värvimine"
     },
     "album": "Kleepsud",
     "albumEmpty": "Siia tulevad sinu kleepsud",
@@ -482,7 +485,26 @@
     "timeUpNote": "Nüüd on puhkuse aeg. Mängime homme jälle. Kutsu täiskasvanu.",
     "extend": "Lisa 10 minutit",
     "extendTitle": "Lapsevanema PIN, et lisada 10 minutit",
-    "extendConfirm": "Lisa"
+    "extendConfirm": "Lisa",
+    "traceLabel": "Joonista {glyph} sõrmega järele",
+    "firstSound": "Mis tähega see algab?",
+    "pictureLabel": "Pilt: kuula sõna",
+    "colourLabel": "Värvi {glyph}",
+    "regionLabel": "Osa {n}",
+    "palette": "Värvid",
+    "colours": {
+      "red": "Punane",
+      "orange": "Oranž",
+      "yellow": "Kollane",
+      "green": "Roheline",
+      "lightBlue": "Helesinine",
+      "blue": "Sinine",
+      "purple": "Lilla",
+      "pink": "Roosa"
+    },
+    "ready": "Valmis!",
+    "pictures": "Minu pildid",
+    "pictureOf": "Pilt {glyph}"
   },
   "toddler": {
     "title": "Väikelaps (2–4 aastat)",

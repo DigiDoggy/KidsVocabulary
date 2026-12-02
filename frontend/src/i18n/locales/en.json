@@ -456,7 +456,10 @@
       "LETTER_INTRO": "Letters",
       "FIND_LETTER": "Find the letter",
       "NUMBERS": "Numbers",
-      "FIND_NUMBER": "Find the number"
+      "FIND_NUMBER": "Find the number",
+      "TRACING": "Trace it",
+      "FIRST_SOUND": "First sound",
+      "COLOURING": "Colouring"
     },
     "album": "Stickers",
     "albumEmpty": "Your stickers will live here",
@@ -482,7 +485,26 @@
     "timeUpNote": "Time to rest. Let's play again tomorrow. Call a grown-up.",
     "extend": "Add 10 minutes",
     "extendTitle": "Parent PIN for 10 more minutes",
-    "extendConfirm": "Add 10 minutes"
+    "extendConfirm": "Add 10 minutes",
+    "traceLabel": "Trace {glyph} with your finger",
+    "firstSound": "What does it start with?",
+    "pictureLabel": "Picture: listen to the word",
+    "colourLabel": "Colour {glyph}",
+    "regionLabel": "Part {n}",
+    "palette": "Colours",
+    "colours": {
+      "red": "Red",
+      "orange": "Orange",
+      "yellow": "Yellow",
+      "green": "Green",
+      "lightBlue": "Light blue",
+      "blue": "Blue",
+      "purple": "Purple",
+      "pink": "Pink"
+    },
+    "ready": "Ready!",
+    "pictures": "My pictures",
+    "pictureOf": "Picture {glyph}"
   },
   "toddler": {
     "title": "Toddler area (ages 2–4)",

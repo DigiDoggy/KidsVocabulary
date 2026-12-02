@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useI18n } from '../../i18n/I18nProvider';
 import { usePageTitle } from '../../lib/a11y';
+import { ColouredGlyph } from './ColouringGame';
 import { useLittle } from './LittleLayout';
 
 export const PAGE_SIZE = 12;
@@ -48,6 +49,18 @@ export function StickerAlbum() {
             <span aria-hidden="true">➡️</span>
           </button>
         </div>
+      )}
+      {little.colourings.length > 0 && (
+        <>
+          <h2 className="little__title">{t('little.pictures')}</h2>
+          <ul className="little-pictures">
+            {[...little.colourings].reverse().map((c, i) => (
+              <li key={i}>
+                <ColouredGlyph glyph={c.glyph} colours={c.colours} label={t('little.pictureOf', { glyph: c.glyph })} />
+              </li>
+            ))}
+          </ul>
+        </>
       )}
     </section>
   );

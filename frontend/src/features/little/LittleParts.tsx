@@ -61,10 +61,10 @@ export function useTaskState(taskKey: unknown) {
 }
 
 /** Dots that show how far the round is. */
-export function RoundDots({ done }: { done: number }) {
+export function RoundDots({ done, total = ROUND_TASKS }: { done: number; total?: number }) {
   return (
     <div className="little__dots" aria-hidden="true">
-      {Array.from({ length: ROUND_TASKS }, (_, i) => (
+      {Array.from({ length: total }, (_, i) => (
         <span key={i} className={i < done ? 'is-done' : ''} />
       ))}
     </div>

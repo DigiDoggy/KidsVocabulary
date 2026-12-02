@@ -174,6 +174,8 @@ export const addLittleTime = (seconds: number) => post<{ secondsLeft: number | n
 export const recordLittleItem = (kind: ToddlerItemKind, item: string, result: ToddlerResult) =>
   post<{ status: ToddlerItemStatus }>('/me/little/items', { kind, item, result });
 export const finishLittleRound = (game: ToddlerGame) => post<NewSticker>('/me/little/rounds', { game });
+export const saveColouring = (glyph: string, colours: number[]) =>
+  post<NewSticker>('/me/little/colourings', { glyph, colours });
 /** The parent adds 10 minutes from the child's screen; checked with the PIN, the device stays in child mode. */
 export const extendLittleTime = (pin: string) => post<{ secondsLeft: number | null }>('/me/little/extend', { pin });
 export const extendToddlerTime = (childId: number) => post<ToddlerReport>(`/children/${childId}/little/extend`);

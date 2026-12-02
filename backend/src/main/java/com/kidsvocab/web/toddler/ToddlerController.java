@@ -53,14 +53,25 @@ public class ToddlerController {
      * @param secondsLeft seconds of play left today, {@code null} without a limit
      * @param items       letters (of {@code lettersLang}) and digits the child has met
      * @param hints       whether the right answer wiggles after two misses
+     * @param colourings  the newest finished colouring pictures, oldest of them first
      */
     public record LittleResponse(boolean toddler, String nativeLang, String lettersLang, Set<ToddlerGame> games,
-                                 Integer secondsLeft, List<String> stickers, List<ItemView> items, boolean hints) {
+                                 Integer secondsLeft, List<String> stickers, List<ItemView> items, boolean hints,
+                                 List<ColouringView> colourings) {
 
         static LittleResponse of(LittleView v) {
             return new LittleResponse(v.toddler(), v.child().getNativeLang(), v.lettersLang(), v.settings().games(),
-                    v.secondsLeft(), v.stickers(), ItemView.of(v.progress()), v.child().getHints().toddler());
+                    v.secondsLeft(), v.stickers(), ItemView.of(v.progress()), v.child().getHints().toddler(),
+                    v.colourings().stream().map(c -> new ColouringView(c.glyph(), c.colours())).toList());
         }
+    }
+
+    /** @param colours the palette index of every region, in region order */
+    public record ColouringView(String glyph, List<Integer> colours) {
+    }
+
+    public record ColouringRequest(@NotNull @Size(min = 1, max = 4) String glyph,
+                                   @NotNull @Size(min = 1, max = 12) List<Integer> colours) {
     }
 
     public record TimeRequest(int seconds) {
@@ -134,6 +145,12 @@ public class ToddlerController {
     @PreAuthorize("hasAuthority('MODE_CHILD')")
     public NewSticker round(CurrentUser user, @Valid @RequestBody RoundRequest request) {
         return toddler.finishRound(user, request.game());
+    }
+
+    @PostMapping("/me/little/colourings")
+    @PreAuthorize("hasAuthority('MODE_CHILD')")
+    public NewSticker colouring(CurrentUser user, @Valid @RequestBody ColouringRequest request) {
+        return toddler.saveColouring(user, request.glyph(), request.colours());
     }
 
     // --- parent mode -----------------------------------------------------------------------------

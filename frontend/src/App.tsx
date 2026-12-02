@@ -9,13 +9,16 @@ import { ChildLayout } from './features/child/ChildLayout';
 import { GamePage } from './features/child/GamePage';
 import { GardenPage } from './features/child/GardenPage';
 import { TrainingPage } from './features/child/TrainingPage';
+import { ColouringGame } from './features/little/ColouringGame';
 import { FindLetter } from './features/little/FindLetter';
 import { FindNumber } from './features/little/FindNumber';
+import { FirstSound } from './features/little/FirstSound';
 import { LetterIntro } from './features/little/LetterIntro';
 import { LittleHome } from './features/little/LittleHome';
 import { LittleLayout } from './features/little/LittleLayout';
 import { NumbersGame } from './features/little/NumbersGame';
 import { StickerAlbum } from './features/little/StickerAlbum';
+import { TracingGame } from './features/little/TracingGame';
 import { ChildFormPage } from './features/parent/ChildFormPage';
 import { ChildPage } from './features/parent/ChildPage';
 import { GameTaskPage } from './features/parent/GameTaskPage';
@@ -69,6 +72,9 @@ export function AppRoutes() {
           <Route path="find" element={<FindLetter />} />
           <Route path="numbers" element={<NumbersGame />} />
           <Route path="find-number" element={<FindNumber />} />
+          <Route path="trace" element={<TracingGame />} />
+          <Route path="first-sound" element={<FirstSound />} />
+          <Route path="colouring" element={<ColouringGame />} />
           <Route path="stickers" element={<StickerAlbum />} />
         </Route>
       </Route>

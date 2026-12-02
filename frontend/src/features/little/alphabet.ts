@@ -216,3 +216,41 @@ export function digitTask(
   ).slice(0, optionCount - 1);
   return { target, options: shuffled([target, ...distractors], random) };
 }
+
+/** A capital letter or a digit to trace or colour, with the item its progress is kept under. */
+export interface GlyphItem {
+  glyph: string;
+  kind: ToddlerItem['kind'];
+  /** the lower-case letter or the digit */
+  item: string;
+  /** a picture for the letter (its first example word), none for digits */
+  emoji?: string;
+}
+
+/**
+ * Glyphs for tracing and colouring: every letter and digit the child has met, plus the next new ones (the
+ * next letters in alphabet order, the next digits in DIGIT_ORDER), so there is always something to pick.
+ */
+export function glyphPool(
+  alphabet: Alphabet,
+  letters: Map<string, ToddlerItemStatus>,
+  digits: Map<string, ToddlerItemStatus>,
+): GlyphItem[] {
+  const newLetters = alphabet.letters.filter((l) => !letters.has(l.lower)).slice(0, NEW_LETTERS_AT_ONCE);
+  const newDigits = DIGIT_ORDER.filter((d) => !digits.has(d)).slice(0, NEW_LETTERS_AT_ONCE);
+  return [
+    ...alphabet.letters
+      .filter((l) => letters.has(l.lower) || newLetters.includes(l))
+      .map((l) => ({ glyph: l.upper, kind: 'LETTER' as const, item: l.lower, emoji: l.words[0]?.emoji })),
+    ...DIGIT_ORDER.filter((d) => digits.has(d) || newDigits.includes(d)).map((d) => ({
+      glyph: d,
+      kind: 'DIGIT' as const,
+      item: d,
+    })),
+  ];
+}
+
+/** `count` different glyphs from the pool in random order (fewer if the pool is smaller). */
+export function pickGlyphs(pool: GlyphItem[], count: number, random: Random = Math.random): GlyphItem[] {
+  return shuffled(pool, random).slice(0, count);
+}

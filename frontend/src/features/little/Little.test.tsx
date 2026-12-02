@@ -1,4 +1,4 @@
-import { act, render, screen, waitFor, within } from '@testing-library/react';
+import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import axe from 'axe-core';
 import { resetHttpState } from '../../api/http';
@@ -13,8 +13,12 @@ import {
   letterWeights,
   maxAmount,
   numberTask,
+  glyphPool,
   statusMap,
 } from './alphabet';
+import { regionCount } from './ColouringGame';
+import { firstSoundAlphabet } from './FirstSound';
+import { checkpoints, follow, glyphStrokes, TOLERANCE, VIEW_BOX, type Point } from './glyphs';
 
 const child = { id: 7, name: 'Timo', nativeLang: 'en', targetLang: 'de', gender: null, toddler: true };
 const home = { child, week: null, month: null };
@@ -29,6 +33,7 @@ function little(overrides: Partial<Little> = {}): Little {
     stickers: [],
     items: [],
     hints: true,
+    colourings: [],
     ...overrides,
   };
 }
@@ -49,6 +54,7 @@ function renderAt(path: string, routes: Record<string, unknown> = {}) {
 }
 
 afterEach(() => {
+  vi.unstubAllGlobals();
   vi.useRealTimers();
   vi.restoreAllMocks();
   resetHttpState();
@@ -382,4 +388,126 @@ describe('toddler tasks', () => {
     }
     expect(numberTask(5, null).options).toHaveLength(3);
   });
+
+  it('has strokes for every capital letter of every alphabet and for the digits, inside the drawing area', () => {
+    const [x, y, w, h] = VIEW_BOX;
+    const glyphs = ['ru', 'et', 'en', 'de'].flatMap((l) => alphabetFor(l).letters.map((letter) => letter.upper));
+    for (const g of [...glyphs, ...'0123456789']) {
+      const strokes = glyphStrokes(g);
+      expect(strokes, g).toBeDefined();
+      expect(regionCount(g), g).toBeLessThanOrEqual(12);
+      for (const p of strokes!.flat()) {
+        expect(p[0] >= x && p[0] <= x + w && p[1] >= y && p[1] <= y + h, `${g} ${p}`).toBe(true);
+      }
+    }
+    expect(glyphStrokes('a')).toBeUndefined();
+  });
+
+  it('follows a finger along a stroke checkpoint by checkpoint', () => {
+    const points = checkpoints([
+      [0, 0],
+      [0, 40],
+    ]);
+    expect(points).toEqual([
+      [0, 0],
+      [0, 10],
+      [0, 20],
+      [0, 30],
+      [0, 40],
+    ]);
+    expect(checkpoints([[5, 5]])).toEqual([[5, 5]]);
+    expect(follow(points, 0, [30, 30]), 'not at the start').toBe(0);
+    expect(follow(points, 0, [0, 0])).toBe(2);
+    expect(follow(points, 2, [1, 20])).toBe(4);
+    expect(follow(points, 4, [0, 40])).toBe(5);
+    expect(follow(points, 2, [TOLERANCE * 4, 0]), 'wandered off').toBe(-1);
+  });
+
+  it('builds the glyph pool from met items and the next new ones', () => {
+    const pool = glyphPool(alphabetFor('en'), new Map([['d', 'SEEN']]), new Map([['5', 'KNOWN']]));
+    expect(pool.map((g) => g.glyph)).toEqual(['A', 'B', 'D', '1', '2', '5']);
+    expect(pool[0]).toEqual({ glyph: 'A', kind: 'LETTER', item: 'a', emoji: expect.any(String) });
+    expect(pool[3]).toEqual({ glyph: '1', kind: 'DIGIT', item: '1' });
+    const ru = firstSoundAlphabet(alphabetFor('ru')).letters;
+    expect(ru.every((l) => l.sound !== false && l.initial !== false)).toBe(true);
+    expect(ru.length).toBeLessThan(alphabetFor('ru').letters.length);
+  });
+
+  it('traces a glyph stroke by stroke and marks it as seen', async () => {
+    // jsdom has no PointerEvent; a mouse event with a pointer id is enough here
+    class FakePointerEvent extends MouseEvent {
+      pointerId: number;
+      constructor(type: string, init: PointerEventInit = {}) {
+        super(type, init);
+        this.pointerId = init.pointerId ?? 0;
+      }
+    }
+    vi.stubGlobal('PointerEvent', FakePointerEvent);
+    vi.spyOn(Element.prototype, 'getBoundingClientRect').mockReturnValue({
+      left: 0, top: 0, width: VIEW_BOX[2], height: VIEW_BOX[3], right: VIEW_BOX[2], bottom: VIEW_BOX[3], x: 0, y: 0,
+      toJSON: () => ({}),
+    });
+    const api = renderAt('/child/little/trace', { 'GET /me/little': little({ games: ['TRACING'] }) });
+    const svg = await screen.findByRole('img', { name: /^Trace . with your finger$/ });
+    const glyph = svg.getAttribute('aria-label')!.charAt(6);
+    const at = (p: Point) => ({ clientX: p[0] - VIEW_BOX[0], clientY: p[1] - VIEW_BOX[1], pointerId: 1 });
+
+    // a finger that does not start at the start point draws nothing
+    fireEvent.pointerDown(svg, at([200, 200]));
+    fireEvent.pointerUp(svg, at([200, 200]));
+    expect(svg).not.toHaveClass('is-done');
+
+    for (const stroke of glyphStrokes(glyph)!) {
+      const points = checkpoints(stroke);
+      fireEvent.pointerDown(svg, at(points[0]));
+      for (const p of points.slice(1)) fireEvent.pointerMove(svg, at(p));
+      fireEvent.pointerUp(svg, at(points[points.length - 1]));
+    }
+    expect(svg).toHaveClass('is-done');
+    await waitFor(() => expect(api.called('POST', '/me/little/items')).toHaveLength(1));
+    expect(api.called('POST', '/me/little/items')[0].body).toMatchObject({ result: 'SEEN' });
+  });
+
+  it('asks for the first sound of a pictured word', async () => {
+    vi.spyOn(Math, 'random').mockReturnValue(0);
+    const api = renderAt('/child/little/first-sound', { 'GET /me/little': little({ games: ['FIRST_SOUND'] }) });
+    expect(await screen.findByText('What does it start with?')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Picture: listen to the word' })).toBeInTheDocument();
+    const options = screen.getAllByRole('button').filter((b) => b.classList.contains('little-option'));
+    expect(options).toHaveLength(2);
+    await userEvent.click(screen.getByRole('button', { name: 'A' }));
+    await waitFor(() => expect(api.called('POST', '/me/little/items')).toHaveLength(1));
+    expect(api.called('POST', '/me/little/items')[0].body).toEqual({ kind: 'LETTER', item: 'a', result: 'RIGHT' });
+  });
+
+  it('colours every part of a letter and puts the picture into the album', async () => {
+    vi.spyOn(Math, 'random').mockReturnValue(0);
+    const api = renderAt('/child/little/colouring', {
+      'GET /me/little': little({ games: ['COLOURING'] }),
+      'POST /me/little/colourings': { emoji: '🐼', count: 1, pageComplete: false },
+    });
+    const picture = await screen.findByRole('group', { name: /^Colour / });
+    const glyph = picture.getAttribute('aria-label')!.slice(-1);
+    const parts = within(picture).getAllByRole('button');
+    expect(parts).toHaveLength(regionCount(glyph));
+    expect(screen.queryByRole('button', { name: /Ready/ })).not.toBeInTheDocument();
+
+    await userEvent.click(screen.getByRole('radio', { name: 'Green' }));
+    for (const part of parts) await userEvent.click(part);
+    await userEvent.click(screen.getByRole('radio', { name: 'Pink' }));
+    await userEvent.click(parts[0]);
+    await userEvent.click(screen.getByRole('button', { name: /Ready/ }));
+
+    expect(await screen.findByText('A new sticker for your album!')).toBeInTheDocument();
+    expect(api.called('POST', '/me/little/colourings')[0].body).toEqual({
+      glyph,
+      colours: [7, ...Array(parts.length - 1).fill(3)],
+    });
+
+    await userEvent.click(screen.getAllByRole('link', { name: /Home/ })[0]);
+    await userEvent.click(await screen.findByRole('link', { name: /Stickers/ }));
+    expect(await screen.findByRole('heading', { name: 'My pictures' })).toBeInTheDocument();
+    expect(screen.getByRole('img', { name: `Picture ${glyph}` })).toBeInTheDocument();
+  });
 });
+

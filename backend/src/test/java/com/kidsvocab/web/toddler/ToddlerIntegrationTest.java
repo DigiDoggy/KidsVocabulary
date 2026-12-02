@@ -42,7 +42,8 @@ class ToddlerIntegrationTest extends IntegrationTest {
                 .andExpect(jsonPath("$.toddler").value(true))
                 .andExpect(jsonPath("$.nativeLang").value("ru"))
                 .andExpect(jsonPath("$.lettersLang").value("ru"))
-                .andExpect(jsonPath("$.games.length()").value(4))
+                .andExpect(jsonPath("$.games.length()").value(7))
+                .andExpect(jsonPath("$.colourings.length()").value(0))
                 .andExpect(jsonPath("$.secondsLeft").value(600))
                 .andExpect(jsonPath("$.stickers.length()").value(0))
                 .andExpect(jsonPath("$.items.length()").value(0))
@@ -163,6 +164,29 @@ class ToddlerIntegrationTest extends IntegrationTest {
     }
 
     @Test
+    void finishedColouringsGoIntoTheAlbumWithASticker() throws Exception {
+        colouring("A", List.of(0, 3, 7)).andExpect(status().isOk()).andExpect(jsonPath("$.count").value(1));
+        colouring("7", List.of(1, 1)).andExpect(status().isOk()).andExpect(jsonPath("$.count").value(2));
+        as(child, get("/api/v1/me/little"))
+                .andExpect(jsonPath("$.stickers.length()").value(2))
+                .andExpect(jsonPath("$.colourings.length()").value(2))
+                .andExpect(jsonPath("$.colourings[0].glyph").value("A"))
+                .andExpect(jsonPath("$.colourings[0].colours[2]").value(7))
+                .andExpect(jsonPath("$.colourings[1].glyph").value("7"));
+
+        colouring("a", List.of(1)).andExpect(status().isBadRequest());
+        colouring("A", List.of(8)).andExpect(status().isBadRequest());
+        colouring("A", List.of()).andExpect(status().isBadRequest());
+        as(child, get("/api/v1/me/little")).andExpect(jsonPath("$.colourings.length()").value(2));
+
+        saveSettings(childId, Map.of("area", "AUTO", "dailyMinutes", 10, "games", List.of("TRACING")));
+        colouring("A", List.of(1)).andExpect(status().isConflict());
+        as(child, post("/api/v1/me/little/rounds"), Map.of("game", "TRACING")).andExpect(status().isOk());
+        as(parent, post("/api/v1/me/little/colourings"), Map.of("glyph", "A", "colours", List.of(1)))
+                .andExpect(status().isForbidden());
+    }
+
+    @Test
     void settingsAreChecked() throws Exception {
         saveSettings(childId, Map.of("area", "AUTO", "lettersLang", "fr", "dailyMinutes", 10, "games", List.of()))
                 .andExpect(status().isBadRequest());
@@ -214,6 +238,10 @@ class ToddlerIntegrationTest extends IntegrationTest {
 
     private ResultActions item(String kind, String item, String result) throws Exception {
         return as(child, post("/api/v1/me/little/items"), Map.of("kind", kind, "item", item, "result", result));
+    }
+
+    private ResultActions colouring(String glyph, List<Integer> colours) throws Exception {
+        return as(child, post("/api/v1/me/little/colourings"), Map.of("glyph", glyph, "colours", colours));
     }
 
     private ResultActions time(int seconds) throws Exception {

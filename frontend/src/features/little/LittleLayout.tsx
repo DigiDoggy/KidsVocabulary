@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Link, Navigate, Outlet, useOutletContext } from 'react-router-dom';
-import { addLittleTime, extendLittleTime, finishLittleRound, myLittle, recordLittleItem } from '../../api/client';
+import { addLittleTime, extendLittleTime, finishLittleRound, myLittle, recordLittleItem, saveColouring } from '../../api/client';
 import type { Home, Little, NewSticker, ToddlerGame, ToddlerItemKind, ToddlerItemStatus, ToddlerResult } from '../../api/types';
 import { ErrorMessage, Spinner } from '../../components/ui';
 import { useI18n } from '../../i18n/I18nProvider';
@@ -35,6 +35,8 @@ export interface LittleContext {
   record: (kind: ToddlerItemKind, item: string, result: ToddlerResult) => void;
   /** a finished round earns a sticker */
   finishRound: (game: ToddlerGame) => Promise<NewSticker | null>;
+  /** a finished colouring picture goes into the album and earns a sticker */
+  saveColouring: (glyph: string, colours: number[]) => Promise<NewSticker | null>;
   /** the parent adds time with the PIN; errors (wrong PIN) are thrown */
   extend: (pin: string) => Promise<void>;
 }
@@ -96,6 +98,20 @@ function LittleShell({ initial }: { initial: Little }) {
     }
   }, []);
 
+  const colour = useCallback(async (glyph: string, colours: number[]) => {
+    try {
+      const sticker = await saveColouring(glyph, colours);
+      setLittle((l) => ({
+        ...l,
+        stickers: [...l.stickers, sticker.emoji],
+        colourings: [...l.colourings, { glyph, colours }],
+      }));
+      return sticker;
+    } catch {
+      return null;
+    }
+  }, []);
+
   const extend = useCallback(async (pin: string) => {
     const r = await extendLittleTime(pin);
     setLittle((l) => ({ ...l, secondsLeft: r.secondsLeft }));
@@ -115,9 +131,10 @@ function LittleShell({ initial }: { initial: Little }) {
       toggleSound,
       record,
       finishRound,
+      saveColouring: colour,
       extend,
     }),
-    [home, little, uiLang, soundOn, toggleSound, record, finishRound, extend],
+    [home, little, uiLang, soundOn, toggleSound, record, finishRound, colour, extend],
   );
 
   return (

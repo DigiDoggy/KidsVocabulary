@@ -774,6 +774,32 @@ there are no week points, no monthly result and no "wrong". Ideally a parent sit
 - **Colouring.** A big letter whose inside holds a picture for it; tapping a region fills it with the
   picked colour (tap-to-fill, no freehand drawing). Finished pictures go into the album.
 
+#### Milestone 13 implementation details (2026-11-29)
+
+- **Scope (user's choice).** Tracing covers every capital of the four alphabets (Latin A–Z with Ä Ö Ü Õ Š Ž ẞ,
+  the 33 Russian capitals) and the digits 0–9. Colouring uses the same glyphs split into parts, not drawn
+  pictures. Finished pictures are kept on the server.
+- **Stroke data.** `frontend/src/features/little/glyphs.ts`: one hand-made entry per glyph, strokes in writing
+  order built from lines and elliptic arcs (x 0–100, cap height y 10, baseline y 110, accents above). Letters
+  that look the same share data (Latin A and Russian A, digit 3 and Russian Ze). A one-point stroke is a dot
+  (diaeresis): touching it is enough.
+- **Tracing check.** Checkpoints every 10 units along the stroke; the finger has to start at the first one and
+  pass all of them in order within 13 units. Going far off (more than 3 × the tolerance from the next checkpoint)
+  or lifting the finger starts the stroke again. A traced glyph counts as SEEN for its letter or digit. A round
+  is 3 glyphs.
+- **Glyph choice (tracing and colouring).** Letters and digits the child has met plus the next two new letters
+  (alphabet order) and digits (1–9, then 0).
+- **First sound.** The picture (emoji) of an example word and the spoken word; two letters to pick from, picked
+  like "find the letter" among letters that have their own sound and start an example word. First taps count
+  as RIGHT/WRONG for the letter. Every tapped letter is spoken. Example words have no clips yet, so in Estonian
+  the word is silent where the browser has no Estonian voice.
+- **Colouring.** Regions: a large oval and two stars behind the glyph, then every stroke (at most 9 + 3). Eight
+  fixed colours; "Ready" appears once every region is filled. `POST /me/little/colourings {glyph, colours}`
+  (palette indexes in region order, checked by `core.toddler.Colouring`) stores the picture (V15 table
+  `colouring`) and gives a sticker; `GET /me/little` returns the newest 48 (`colourings`), shown in the album
+  under "My pictures".
+- **Games.** `TRACING`, `FIRST_SOUND`, `COLOURING`; V15 switches them on for every child that has settings.
+
 #### Milestone 14 games (ages 2–3)
 
 - **Sorting.** Drag objects into two baskets by colour, then by size (big/small), then by shape.

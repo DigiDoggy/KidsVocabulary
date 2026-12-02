@@ -1,5 +1,6 @@
 package com.kidsvocab.domain.toddler;
 
+import com.kidsvocab.core.toddler.Colouring;
 import com.kidsvocab.core.toddler.ItemProgress;
 import com.kidsvocab.core.toddler.ToddlerArea;
 import com.kidsvocab.core.toddler.ToddlerGame;
@@ -126,5 +127,19 @@ public class ToddlerRepository {
     /** All stickers, oldest first (a few bytes each; a busy year is a few hundred). */
     public List<String> stickers(long childId) {
         return jdbc.queryForList("select emoji from sticker where child_id = ? order by id", String.class, childId);
+    }
+
+    public void addColouring(long childId, Colouring colouring, Instant now) {
+        jdbc.update("insert into colouring (child_id, glyph, colours, made_at) values (?, ?, ?, ?)", childId,
+                colouring.glyph(), colouring.stored(), Timestamp.from(now));
+    }
+
+    /** The newest finished pictures, oldest of them first. */
+    public List<Colouring> colourings(long childId, int limit) {
+        return jdbc.query("""
+                        select glyph, colours from (
+                            select id, glyph, colours from colouring where child_id = ? order by id desc limit ?
+                        ) newest order by id""",
+                (rs, i) -> Colouring.parse(rs.getString(1), rs.getString(2)), childId, limit);
     }
 }

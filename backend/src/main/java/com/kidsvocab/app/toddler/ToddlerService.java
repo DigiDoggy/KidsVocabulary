@@ -4,6 +4,7 @@ import com.kidsvocab.app.AppException;
 import com.kidsvocab.app.AppException.Code;
 import com.kidsvocab.app.auth.AuthService;
 import com.kidsvocab.app.week.WeekLifecycleService;
+import com.kidsvocab.core.toddler.Colouring;
 import com.kidsvocab.core.toddler.ItemProgress;
 import com.kidsvocab.core.toddler.ItemStatus;
 import com.kidsvocab.core.toddler.PlayTime;
@@ -42,7 +43,7 @@ public class ToddlerService {
      * @param secondsLeft seconds left today, {@code null} without a limit
      */
     public record LittleView(Child child, boolean toddler, String lettersLang, Settings settings, Integer secondsLeft,
-                             List<String> stickers, List<ProgressRow> progress) {
+                             List<String> stickers, List<ProgressRow> progress, List<Colouring> colourings) {
     }
 
     /**
@@ -60,6 +61,8 @@ public class ToddlerService {
 
     /** Languages with an alphabet in the toddler area; letters may be learned in any of them. */
     public static final Set<String> LETTER_LANGUAGES = Set.of("ru", "et", "en", "de");
+    /** Colouring pictures the album shows (the newest ones). */
+    public static final int ALBUM_PICTURES = 48;
 
     private final ToddlerRepository toddler;
     private final ChildRepository children;
@@ -93,7 +96,8 @@ public class ToddlerService {
         String lang = lettersLang(child, settings);
         return new LittleView(child, settings.area().isToddler(child.getBirthDate(), today), lang, settings,
                 secondsLeft(settings, toddler.day(child.getId(), today)),
-                toddler.stickers(child.getId()), toddler.progressOf(child.getId(), lang));
+                toddler.stickers(child.getId()), toddler.progressOf(child.getId(), lang),
+                toddler.colourings(child.getId(), ALBUM_PICTURES));
     }
 
     /** Adds time the toddler screen was open; returns the seconds left today ({@code null}: no limit). */
@@ -130,7 +134,25 @@ public class ToddlerService {
     /** A finished round of a game earns a sticker. */
     @Transactional
     public NewSticker finishRound(CurrentUser user, ToddlerGame game) {
+        return finishRound(childOf(user), game);
+    }
+
+    /** A finished colouring picture goes into the album and earns a sticker like a round. */
+    @Transactional
+    public NewSticker saveColouring(CurrentUser user, String glyph, List<Integer> colours) {
         Child child = childOf(user);
+        Colouring colouring;
+        try {
+            colouring = new Colouring(glyph == null ? null : glyph.strip(), colours);
+        } catch (IllegalArgumentException e) {
+            throw new AppException(Code.VALIDATION, e.getMessage());
+        }
+        NewSticker sticker = finishRound(child, ToddlerGame.COLOURING);
+        toddler.addColouring(child.getId(), colouring, clock.instant());
+        return sticker;
+    }
+
+    private NewSticker finishRound(Child child, ToddlerGame game) {
         if (!toddler.settings(child.getId()).games().contains(game)) {
             throw new AppException(Code.CONFLICT, "This game is switched off");
         }
