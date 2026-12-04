@@ -459,7 +459,12 @@
       "FIND_NUMBER": "Leia number",
       "TRACING": "Joonista järele",
       "FIRST_SOUND": "Esimene häälik",
-      "COLOURING": "Värvimine"
+      "COLOURING": "Värvimine",
+      "SORTING": "Sorteeri",
+      "COUNTING": "Loeme",
+      "MEMORY": "Paarid",
+      "PUZZLE": "Pusle",
+      "SHADOWS": "Varjud"
     },
     "album": "Kleepsud",
     "albumEmpty": "Siia tulevad sinu kleepsud",
@@ -504,7 +509,34 @@
     },
     "ready": "Valmis!",
     "pictures": "Minu pildid",
-    "pictureOf": "Pilt {glyph}"
+    "pictureOf": "Pilt {glyph}",
+    "sort": {
+      "colour": "Pane iga asi oma värvi korvi",
+      "size": "Suured siia, väikesed sinna",
+      "shape": "Pane iga asi oma kujuga korvi"
+    },
+    "shapes": {
+      "circle": "ring",
+      "square": "ruut",
+      "triangle": "kolmnurk"
+    },
+    "sizes": {
+      "big": "Suur",
+      "small": "Väike"
+    },
+    "shapeLabel": "{colour} {shape}",
+    "basket": "Korv: {what}",
+    "countWithMe": "Loeme koos!",
+    "dotsLabel_one": "{count} täpp",
+    "dotsLabel_other": "{count} täppi",
+    "memoryPrompt": "Leia kaks ühesugust",
+    "card": "Kaart {n}",
+    "puzzlePrompt": "Pane pilt kokku",
+    "puzzleBoard": "Pusle",
+    "slotLabel": "Koht {n}",
+    "pieceLabel": "Tükk {n}",
+    "shadowPrompt": "Kelle vari see on?",
+    "shadowLabel": "Vari {n}"
   },
   "toddler": {
     "title": "Väikelaps (2–4 aastat)",

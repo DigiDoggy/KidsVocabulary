@@ -13,7 +13,12 @@ public enum ToddlerGame {
     FIND_NUMBER,
     TRACING,
     FIRST_SOUND,
-    COLOURING;
+    COLOURING,
+    SORTING,
+    COUNTING,
+    MEMORY,
+    PUZZLE,
+    SHADOWS;
 
     /** Reads a stored comma-separated list; unknown codes (from a newer version) are skipped. */
     public static Set<ToddlerGame> parse(String stored) {

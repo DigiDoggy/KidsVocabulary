@@ -53,13 +53,13 @@ export function areLookalikes(alphabet: Alphabet, a: string, b: string): boolean
   return alphabet.lookalikes.some((group) => group.includes(a) && group.includes(b));
 }
 
-type Random = () => number;
+export type Random = () => number;
 
-function pickOne<T>(items: T[], random: Random): T {
+export function pickOne<T>(items: T[], random: Random): T {
   return items[Math.floor(random() * items.length)];
 }
 
-function shuffled<T>(items: T[], random: Random): T[] {
+export function shuffled<T>(items: T[], random: Random): T[] {
   const copy = [...items];
   for (let i = copy.length - 1; i > 0; i--) {
     const j = Math.floor(random() * (i + 1));

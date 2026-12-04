@@ -2656,14 +2656,327 @@ h1,
   border-radius: 18px;
 }
 
+/* ---------- games for the youngest: sorting, counting, memory pairs, puzzle, shadows ---------- */
+
+.little-drag {
+  display: grid;
+  place-items: center;
+  min-width: 96px;
+  min-height: 96px;
+  padding: 8px;
+  background: var(--kid-surface);
+  border: 4px solid transparent;
+  border-radius: 24px;
+  box-shadow: 0 6px 0 var(--kid-line);
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+
+.little-drag.is-selected {
+  border-color: var(--kid-star);
+  transform: scale(1.08);
+}
+
+.little-drag.is-dragging {
+  position: relative;
+  z-index: 5;
+  pointer-events: none;
+  cursor: grabbing;
+  box-shadow: 0 14px 24px rgba(0, 0, 0, 0.18);
+}
+
+.little-shape {
+  width: 72px;
+  height: 72px;
+}
+
+.little-shape path {
+  fill: var(--kid-ink);
+}
+
+.little-shape--outline path {
+  fill: none;
+  stroke: var(--kid-ink);
+  stroke-width: 8;
+  stroke-linejoin: round;
+}
+
+.little-sort__things {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 18px;
+  min-height: 112px;
+}
+
+.little-sort__emoji {
+  font-size: 2.2rem;
+  line-height: 1;
+}
+
+.little-sort__emoji.is-big {
+  font-size: 4.4rem;
+}
+
+.little-sort__baskets {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 28px;
+}
+
+.little-basket {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  min-width: 190px;
+  min-height: 190px;
+  padding: 14px;
+  background: var(--kid-surface);
+  border: 4px dashed var(--kid-line);
+  border-radius: 32px;
+  cursor: pointer;
+}
+
+.little-basket__sample {
+  display: grid;
+  place-items: center;
+  height: 64px;
+}
+
+.little-basket__sample .little-shape {
+  width: 56px;
+  height: 56px;
+}
+
+.little-basket__swatch {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  border: 3px solid var(--kid-ink);
+}
+
+.little-basket__size {
+  font-size: 1.6rem;
+}
+
+.little-basket__size.is-big {
+  font-size: 3.2rem;
+}
+
+.little-basket__inside {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px;
+  min-height: 44px;
+}
+
+.little-basket__item .little-shape {
+  width: 36px;
+  height: 36px;
+}
+
+.little-basket__item .little-sort__emoji {
+  font-size: 1.4rem;
+}
+
+.little-basket__item .little-sort__emoji.is-big {
+  font-size: 2.2rem;
+}
+
+.little-basket__icon {
+  font-size: 3rem;
+  line-height: 1;
+}
+
+.little-count {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+  min-height: 140px;
+  max-width: 520px;
+}
+
+.little-count__thing {
+  position: relative;
+  font-size: 4rem;
+  line-height: 1;
+  padding: 8px;
+  border-radius: 50%;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.little-count__thing.is-lit {
+  background: var(--kid-ok-bg);
+  transform: scale(1.2);
+}
+
+.little-count__number {
+  position: absolute;
+  top: -14px;
+  right: -10px;
+  min-width: 40px;
+  padding: 2px 8px;
+  font-family: var(--kid-word-font);
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: #fff;
+  background: var(--kid-go);
+  border-radius: 20px;
+}
+
+.little-memory {
+  display: grid;
+  grid-template-columns: repeat(2, auto);
+  gap: 18px;
+}
+
+.little-memory--6 {
+  grid-template-columns: repeat(3, auto);
+}
+
+.little-card {
+  display: grid;
+  place-items: center;
+  width: 130px;
+  height: 150px;
+  font-size: 4rem;
+  background: var(--kid-star);
+  border: 4px solid transparent;
+  border-radius: 24px;
+  box-shadow: 0 6px 0 var(--kid-line);
+  cursor: pointer;
+  transition: transform 0.25s ease, background 0.25s ease;
+}
+
+.little-card.is-open {
+  background: var(--kid-surface);
+  transform: rotateY(0deg) scale(1.03);
+}
+
+.little-card.is-matched {
+  border-color: var(--kid-go);
+  background: var(--kid-ok-bg);
+}
+
+.little-puzzle {
+  --size: 260px;
+  display: grid;
+  gap: 4px;
+  padding: 8px;
+  background: var(--kid-surface);
+  border-radius: 24px;
+  box-shadow: 0 6px 0 var(--kid-line);
+}
+
+.little-puzzle.is-done {
+  gap: 0;
+  animation: pop 0.4s ease;
+}
+
+.little-puzzle__slot {
+  display: block;
+  padding: 0;
+  background: none;
+  border: 3px dashed var(--kid-line);
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.little-puzzle__slot.is-filled {
+  border-color: transparent;
+}
+
+.little-puzzle__guide {
+  display: block;
+  opacity: 0.15;
+  filter: grayscale(1);
+}
+
+.little-puzzle__tray {
+  --size: 260px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px;
+  min-height: 80px;
+}
+
+.little-puzzle__tray .little-drag {
+  min-width: 0;
+  min-height: 0;
+  padding: 4px;
+  border-radius: 12px;
+}
+
+.little-piece {
+  position: relative;
+  display: block;
+  width: calc(var(--size) / var(--cols));
+  height: calc(var(--size) / var(--rows));
+  overflow: hidden;
+}
+
+.little-piece__picture {
+  position: absolute;
+  left: calc(var(--size) / var(--cols) * var(--col) * -1);
+  top: calc(var(--size) / var(--rows) * var(--row) * -1);
+  width: var(--size);
+  height: var(--size);
+  font-size: calc(var(--size) * 0.78);
+  line-height: var(--size);
+  text-align: center;
+}
+
+.little-shadow__picture {
+  font-size: 6rem;
+  line-height: 1;
+}
+
+.little-shadow {
+  font-size: 4.5rem;
+  line-height: 1;
+  filter: brightness(0) opacity(0.75);
+  transition: filter 0.4s ease;
+}
+
+.little-shadow.is-revealed {
+  filter: none;
+}
+
+@media (max-width: 520px) {
+  .little-puzzle,
+  .little-puzzle__tray {
+    --size: 200px;
+  }
+  .little-card {
+    width: 96px;
+    height: 116px;
+    font-size: 3rem;
+  }
+  .little-basket {
+    min-width: 140px;
+    min-height: 160px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .little-option--right,
   .little-option--oops,
   .little-option--hint,
   .little__sticker,
   .little-trace__start circle,
-  .little-trace__glyph.is-done .little-trace__ink {
+  .little-trace__glyph.is-done .little-trace__ink,
+  .little-puzzle.is-done {
     animation: none;
+  }
+  .little-drag.is-selected,
+  .little-count__thing.is-lit,
+  .little-card.is-open {
+    transform: none;
   }
 }
 

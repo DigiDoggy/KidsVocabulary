@@ -216,8 +216,9 @@ describe('toddler area', () => {
       const items = api.called('POST', '/me/little/items').length;
       // the asked digit is the only one the next right tap is recorded for: try each option once
       for (const option of screen.getAllByRole('button').filter((b) => b.classList.contains('little-option'))) {
-        if (option.classList.contains('little-option--right')) break;
         await user.click(option);
+        // stop at the right one: under load the next task may already be on the screen
+        if (option.classList.contains('little-option--right')) break;
       }
       expect(api.called('POST', '/me/little/items').length).toBe(items + 1);
       await act(() => vi.advanceTimersByTimeAsync(1500));

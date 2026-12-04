@@ -10,13 +10,18 @@ import { GamePage } from './features/child/GamePage';
 import { GardenPage } from './features/child/GardenPage';
 import { TrainingPage } from './features/child/TrainingPage';
 import { ColouringGame } from './features/little/ColouringGame';
+import { CountingGame } from './features/little/CountingGame';
 import { FindLetter } from './features/little/FindLetter';
 import { FindNumber } from './features/little/FindNumber';
 import { FirstSound } from './features/little/FirstSound';
 import { LetterIntro } from './features/little/LetterIntro';
 import { LittleHome } from './features/little/LittleHome';
 import { LittleLayout } from './features/little/LittleLayout';
+import { MemoryGame } from './features/little/MemoryGame';
 import { NumbersGame } from './features/little/NumbersGame';
+import { PuzzleGame } from './features/little/PuzzleGame';
+import { ShadowsGame } from './features/little/ShadowsGame';
+import { SortingGame } from './features/little/SortingGame';
 import { StickerAlbum } from './features/little/StickerAlbum';
 import { TracingGame } from './features/little/TracingGame';
 import { ChildFormPage } from './features/parent/ChildFormPage';
@@ -75,6 +80,11 @@ export function AppRoutes() {
           <Route path="trace" element={<TracingGame />} />
           <Route path="first-sound" element={<FirstSound />} />
           <Route path="colouring" element={<ColouringGame />} />
+          <Route path="sorting" element={<SortingGame />} />
+          <Route path="counting" element={<CountingGame />} />
+          <Route path="memory" element={<MemoryGame />} />
+          <Route path="puzzle" element={<PuzzleGame />} />
+          <Route path="shadows" element={<ShadowsGame />} />
           <Route path="stickers" element={<StickerAlbum />} />
         </Route>
       </Route>

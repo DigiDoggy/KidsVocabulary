@@ -42,7 +42,7 @@ class ToddlerIntegrationTest extends IntegrationTest {
                 .andExpect(jsonPath("$.toddler").value(true))
                 .andExpect(jsonPath("$.nativeLang").value("ru"))
                 .andExpect(jsonPath("$.lettersLang").value("ru"))
-                .andExpect(jsonPath("$.games.length()").value(7))
+                .andExpect(jsonPath("$.games.length()").value(12))
                 .andExpect(jsonPath("$.colourings.length()").value(0))
                 .andExpect(jsonPath("$.secondsLeft").value(600))
                 .andExpect(jsonPath("$.stickers.length()").value(0))
@@ -149,6 +149,23 @@ class ToddlerIntegrationTest extends IntegrationTest {
 
         saveSettings(childId, Map.of("area", "AUTO", "dailyMinutes", 10, "games", List.of("LETTER_INTRO")));
         as(child, post("/api/v1/me/little/rounds"), Map.of("game", "NUMBERS")).andExpect(status().isConflict());
+    }
+
+    @Test
+    void gamesForTheYoungestAreOnByDefaultAndCanBeSwitchedOff() throws Exception {
+        List<String> youngest = List.of("SORTING", "COUNTING", "MEMORY", "PUZZLE", "SHADOWS");
+        as(child, get("/api/v1/me/little"))
+                .andExpect(jsonPath("$.games", org.hamcrest.Matchers.hasItems(youngest.toArray())));
+        for (String game : youngest) {
+            as(child, post("/api/v1/me/little/rounds"), Map.of("game", game)).andExpect(status().isOk());
+        }
+
+        saveSettings(childId, Map.of("area", "AUTO", "dailyMinutes", 10, "games", List.of("MEMORY")))
+                .andExpect(status().isOk());
+        as(child, get("/api/v1/me/little"))
+                .andExpect(jsonPath("$.games.length()").value(1))
+                .andExpect(jsonPath("$.games[0]").value("MEMORY"));
+        as(child, post("/api/v1/me/little/rounds"), Map.of("game", "PUZZLE")).andExpect(status().isConflict());
     }
 
     @Test

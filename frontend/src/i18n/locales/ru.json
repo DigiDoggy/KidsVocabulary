@@ -501,7 +501,12 @@
       "FIND_NUMBER": "Найди цифру",
       "TRACING": "Обведи",
       "FIRST_SOUND": "Первый звук",
-      "COLOURING": "Раскраска"
+      "COLOURING": "Раскраска",
+      "SORTING": "Разложи",
+      "COUNTING": "Считаем",
+      "MEMORY": "Пары",
+      "PUZZLE": "Пазл",
+      "SHADOWS": "Тени"
     },
     "album": "Наклейки",
     "albumEmpty": "Здесь будут твои наклейки",
@@ -548,7 +553,36 @@
     },
     "ready": "Готово!",
     "pictures": "Мои картинки",
-    "pictureOf": "Картинка {glyph}"
+    "pictureOf": "Картинка {glyph}",
+    "sort": {
+      "colour": "Разложи по корзинкам по цвету",
+      "size": "Большие сюда, маленькие туда",
+      "shape": "Разложи по форме"
+    },
+    "shapes": {
+      "circle": "круг",
+      "square": "квадрат",
+      "triangle": "треугольник"
+    },
+    "sizes": {
+      "big": "Большой",
+      "small": "Маленький"
+    },
+    "shapeLabel": "{colour} {shape}",
+    "basket": "Корзинка: {what}",
+    "countWithMe": "Давай посчитаем!",
+    "dotsLabel_one": "{count} точка",
+    "dotsLabel_few": "{count} точки",
+    "dotsLabel_many": "{count} точек",
+    "dotsLabel_other": "{count} точки",
+    "memoryPrompt": "Найди две одинаковые",
+    "card": "Карточка {n}",
+    "puzzlePrompt": "Собери картинку",
+    "puzzleBoard": "Пазл",
+    "slotLabel": "Место {n}",
+    "pieceLabel": "Кусочек {n}",
+    "shadowPrompt": "Чья это тень?",
+    "shadowLabel": "Тень {n}"
   },
   "toddler": {
     "title": "Малыш (2–4 года)",

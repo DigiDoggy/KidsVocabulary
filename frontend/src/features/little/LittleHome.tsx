@@ -13,6 +13,11 @@ export const LITTLE_GAMES: ToddlerGame[] = [
   'COLOURING',
   'NUMBERS',
   'FIND_NUMBER',
+  'SORTING',
+  'COUNTING',
+  'MEMORY',
+  'PUZZLE',
+  'SHADOWS',
 ];
 export const GAME_ICONS: Record<ToddlerGame, string> = {
   LETTER_INTRO: '🔤',
@@ -22,6 +27,11 @@ export const GAME_ICONS: Record<ToddlerGame, string> = {
   TRACING: '✏️',
   FIRST_SOUND: '👂',
   COLOURING: '🎨',
+  SORTING: '🧺',
+  COUNTING: '🍎',
+  MEMORY: '🃏',
+  PUZZLE: '🧩',
+  SHADOWS: '👤',
 };
 const GAME_PATHS: Record<ToddlerGame, string> = {
   LETTER_INTRO: 'letters',
@@ -31,6 +41,11 @@ const GAME_PATHS: Record<ToddlerGame, string> = {
   TRACING: 'trace',
   FIRST_SOUND: 'first-sound',
   COLOURING: 'colouring',
+  SORTING: 'sorting',
+  COUNTING: 'counting',
+  MEMORY: 'memory',
+  PUZZLE: 'puzzle',
+  SHADOWS: 'shadows',
 };
 
 export function LittleHome() {

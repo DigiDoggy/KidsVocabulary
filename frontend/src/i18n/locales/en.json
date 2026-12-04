@@ -459,7 +459,12 @@
       "FIND_NUMBER": "Find the number",
       "TRACING": "Trace it",
       "FIRST_SOUND": "First sound",
-      "COLOURING": "Colouring"
+      "COLOURING": "Colouring",
+      "SORTING": "Sorting",
+      "COUNTING": "Counting",
+      "MEMORY": "Pairs",
+      "PUZZLE": "Puzzle",
+      "SHADOWS": "Shadows"
     },
     "album": "Stickers",
     "albumEmpty": "Your stickers will live here",
@@ -504,7 +509,34 @@
     },
     "ready": "Ready!",
     "pictures": "My pictures",
-    "pictureOf": "Picture {glyph}"
+    "pictureOf": "Picture {glyph}",
+    "sort": {
+      "colour": "Put each one into the basket of its colour",
+      "size": "Big ones here, small ones there",
+      "shape": "Put each one with its shape"
+    },
+    "shapes": {
+      "circle": "circle",
+      "square": "square",
+      "triangle": "triangle"
+    },
+    "sizes": {
+      "big": "Big",
+      "small": "Small"
+    },
+    "shapeLabel": "{colour} {shape}",
+    "basket": "Basket: {what}",
+    "countWithMe": "Let's count!",
+    "dotsLabel_one": "{count} dot",
+    "dotsLabel_other": "{count} dots",
+    "memoryPrompt": "Find two the same",
+    "card": "Card {n}",
+    "puzzlePrompt": "Put the picture together",
+    "puzzleBoard": "Puzzle",
+    "slotLabel": "Place {n}",
+    "pieceLabel": "Piece {n}",
+    "shadowPrompt": "Whose shadow is it?",
+    "shadowLabel": "Shadow {n}"
   },
   "toddler": {
     "title": "Toddler area (ages 2–4)",

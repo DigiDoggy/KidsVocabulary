@@ -362,7 +362,12 @@ export type ToddlerGame =
   | 'FIND_NUMBER'
   | 'TRACING'
   | 'FIRST_SOUND'
-  | 'COLOURING';
+  | 'COLOURING'
+  | 'SORTING'
+  | 'COUNTING'
+  | 'MEMORY'
+  | 'PUZZLE'
+  | 'SHADOWS';
 export type ToddlerArea = 'AUTO' | 'TODDLER' | 'SCHOOL';
 export type ToddlerItemKind = 'LETTER' | 'DIGIT';
 /** HARD: the latest first tap was wrong (the child mixes it up). */

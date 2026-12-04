@@ -810,6 +810,30 @@ there are no week points, no monthly result and no "wrong". Ideally a parent sit
 - **Shadows.** A picture and two or three silhouettes; the child taps the matching shadow.
 - Pictures come from the emoji set and the shared SVG drawings; no per-item image files.
 
+#### Milestone 14 implementation details (2026-12-02)
+
+- **Scope (user's choice).** All five games, for every child in the toddler area: they are on by default like
+  the other games (V16 switches them on for children that already have settings) and the parent turns off what
+  does not fit. Game codes `SORTING`, `COUNTING`, `MEMORY`, `PUZZLE`, `SHADOWS`. No letter or digit progress is
+  recorded; a finished round gives a sticker (`POST /me/little/rounds`).
+- **Pictures and words.** Memory pairs, puzzle and shadows use the emoji of the example words in the child's
+  own language (`alphabet/{native}.json`), each emoji once; their words are spoken in that language. Estonian
+  example words have no clips yet, so they are silent where the browser has no Estonian voice.
+- **Drag or tap.** Sorting and puzzle pieces can be dragged onto their target (pointer events; the target is
+  the element with `data-drop` under the finger), or tapped and then the target tapped: small fingers often
+  cannot drag, and taps work from the keyboard too. A wrong target sends the thing back with a gentle
+  "try again"; after two misses with one thing its right target wiggles (unless hints are off).
+- **Sorting.** A round is three tasks: colour (two of red, yellow, green, blue), size (one emoji big and small),
+  shape (two of circle, square, triangle in one colour); four things, two per basket.
+- **Counting.** Five tasks; each thing lights up and its number is spoken in the letters language, then "How
+  many?"; the child picks the group of dots (two groups up to 3, three groups up to 5 once 1-3 are known).
+- **Memory pairs.** Two boards: 4 cards, then 6. Every turned card speaks its word; a pair stays open, two
+  different cards turn back after 1.2 s.
+- **Puzzle.** Three pictures cut into 2 and 3 strips, then 2 x 2. The board shows a faint grey picture as a
+  guide; the tray is never already in the right order.
+- **Shadows.** Five tasks; the picture and two silhouettes (the emoji drawn black), three from the third task.
+  The right shadow turns into the picture.
+
 #### Storage (all milestones)
 
 - `child`: `area`, `letters_lang`, `daily_minutes`, `toddler_sections` (a small set of game codes).
